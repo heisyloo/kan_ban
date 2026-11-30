@@ -25,7 +25,6 @@
       --dock-plate: #000000; --cash-div: rgba(201,169,106,0.35);
       --mind-bg: #3A2F1E; --mind-text: #C9A96A;
     }
-    .dock-nav { background: color-mix(in srgb, var(--surface) 58%, transparent); border-color: color-mix(in srgb, var(--border) 55%, transparent); }
     .note { background: rgba(201,169,106,0.15); border-color: rgba(201,169,106,0.4); color: #DDBF82; }
   }
   * { box-sizing: border-box; }
@@ -211,6 +210,9 @@
     backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
     border: 1px solid rgba(221,227,221,0.9); border-radius: 22px;
     box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+  @media (prefers-color-scheme: dark) {
+    .dock-nav { background: rgba(35,30,24,0.58); border-color: rgba(201,169,106,0.12); }
+  }
   .dock-btn { position: relative; flex: none; width: 48px; height: 48px; padding: 0;
     border: 1px solid var(--border); border-radius: 12px; background: var(--dock-plate); color: var(--gold-text); cursor: pointer;
     display: flex; align-items: center; justify-content: center; }
