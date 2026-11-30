@@ -88,7 +88,7 @@
     font-size: 13px; padding: 5px 10px; border-radius: 0; }
   .sub-tabs { display: flex; gap: 4px; padding: 4px; margin-bottom: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); width: fit-content; }
   .sub-tabs .tab-btn { flex: none; }
-  .table-wrap { overflow-x: auto; }
+  .table-wrap { overflow-x: auto; margin-left: -12px; margin-right: -12px; }
   table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
   th, td { border-bottom: 1px solid var(--border); white-space: nowrap; }
   th { padding: 10px; }
@@ -97,7 +97,7 @@
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   td.c { text-align: center; color: var(--dim); }
   tr.total td { font-weight: 800; border-top: 2px solid var(--border); border-bottom: none; }
-  .cash-row td { border-top: 3px solid var(--cash-div); }
+  .cash-row td { border-top: 3px solid var(--cash-div); border-bottom: none; }
   .sub { font-size: 12px; color: var(--dim); font-weight: 400; margin-top: 2px; }
   .code-cell .sub { font-size: 11px; }
   .up { color: var(--up); }
@@ -106,13 +106,14 @@
   .code-cell { display: flex; align-items: center; gap: 8px; }
   .rank-dot { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px;
     border-radius: 50%; color: #fff; font-size: 10px; font-weight: 700; flex: none; }
+  .cash-emoji { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; font-size: 17px; line-height: 1; flex: none; }
   .watch-price { color: var(--text); font-weight: 700; }
   .mini-bar { width: 40px; height: 4px; background: var(--surface2); border-radius: 0; overflow: hidden; margin: 5px 0 3px auto; }
   .mini-bar span { display: block; height: 100%; background: var(--up); border-radius: 0; }
   .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; align-items: stretch; }
   .charts-grid .card { margin-bottom: 0; display: flex; flex-direction: column; height: 100%; }
   .donut-box { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 252px; }
-  #donutSvg { width: clamp(252px, 100%, 460px); height: auto; }
+  #donutSvg { width: clamp(252px, 100%, 360px); height: auto; }
   .donut-seg { cursor: pointer; }
   .donut-seg path { transition: d 420ms cubic-bezier(0.22,1,0.36,1); }
   .donut-label { transition: transform 420ms cubic-bezier(0.22,1,0.36,1); }
@@ -1352,7 +1353,7 @@ function render() {
           + '<td class="num ' + (r.dayPnl === null ? '' : (r.dayPnl >= 0 ? 'up' : 'down')) + '">' + (r.dayPnl === null ? '—' : fmtSignedAmt(r.dayPnl) + '<div class="sub">(' + fmtPct(r.dayPnlPct) + ')</div>') + '</td>'
           + '<td class="num ' + (r.pnl >= 0 ? 'up' : 'down') + '">' + fmtSignedAmt(r.pnl) + '<div class="sub">(' + fmtPct(r.pnl / r.principal) + ')</div></td></tr>';
       } else {
-        html += '<tr class="cash-row"><td><div class="code-cell"><span class="rank-dot" style="background:' + color + ';color:' + dotText(color) + '">' + (i + 1) + '</span><span><b>现金</b><div class="sub">现金 (USD)</div></span></div></td>'
+        html += '<tr class="cash-row"><td><div class="code-cell"><span class="cash-emoji">💵</span><span><b>现金</b><div class="sub">现金 (USD)</div></span></div></td>'
           + '<td class="num">—</td>'
           + '<td class="num">' + fmtAmt(CASH) + '<div class="sub">可用现金</div></td>'
           + '<td class="num">' + fmtAmt(CASH) + '<div class="mini-bar"><span style="width:' + (r.weight * 100).toFixed(2) + '%"></span></div><div class="sub">' + (r.weight * 100).toFixed(1) + '%（理想 ' + r.ideal + '%）</div></td>'
