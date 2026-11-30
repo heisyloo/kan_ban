@@ -1,124 +1,124 @@
 {
-  "updated_at": "2026-11-27T22:41:56Z",
-  "updated_at_beijing": "2026-11-28 06:41",
+  "updated_at": "2026-11-30T14:29:55Z",
+  "updated_at_beijing": "2026-11-30 22:29",
   "source": "mixed",
   "prices": {
     "RKLB": {
       "price": 50.88,
-      "prev_close": 47.02,
-      "change_pct": 8.21,
-      "ext_change_pct": -0.37,
-      "source": "sina",
-      "ext_session": "post"
+      "prev_close": 50.88,
+      "change_pct": 0.0,
+      "source": "tencent",
+      "ext_session": "pre",
+      "ext_change_pct": null
     },
     "TSLA": {
       "price": 400.0,
-      "prev_close": 380.14,
-      "change_pct": 5.22,
-      "ext_change_pct": -0.27,
-      "source": "sina",
-      "ext_session": "post"
+      "prev_close": 400.0,
+      "change_pct": 0.0,
+      "source": "tencent",
+      "ext_session": "pre",
+      "ext_change_pct": null
     },
     "GEV": {
       "price": 735.31,
-      "prev_close": 715.0,
-      "change_pct": 2.84,
-      "ext_change_pct": -0.22,
-      "source": "sina",
-      "ext_session": "post"
+      "prev_close": 735.31,
+      "change_pct": 0.0,
+      "source": "tencent",
+      "ext_session": "pre",
+      "ext_change_pct": null
     },
     "GOOGL": {
       "price": 274.96,
-      "prev_close": 273.1,
-      "change_pct": 0.68,
-      "ext_change_pct": 0.37,
-      "source": "sina",
-      "ext_session": "post"
+      "prev_close": 274.96,
+      "change_pct": 0.0,
+      "source": "tencent",
+      "ext_session": "pre",
+      "ext_change_pct": null
     },
     "SPCX": {
       "price": 133.59,
-      "prev_close": 127.44,
-      "change_pct": 4.83,
-      "ext_change_pct": -0.73,
-      "source": "sina",
-      "ext_session": "post"
+      "prev_close": 133.59,
+      "change_pct": 0.0,
+      "source": "tencent",
+      "ext_session": "pre",
+      "ext_change_pct": null
     },
     "BRK.B": {
-      "price": 580.46,
-      "prev_close": 579.32,
-      "change_pct": 1.14,
-      "source": "stale",
-      "ext_session": null,
+      "price": 580.79,
+      "prev_close": 580.79,
+      "change_pct": 0.0,
+      "source": "tencent",
+      "ext_session": "pre",
       "ext_change_pct": null
     },
     "NVDA": {
       "price": 150.49,
       "prev_close": 149.3,
-      "change_pct": 1.19,
-      "source": "tencent",
-      "ext_session": "post",
-      "ext_change_pct": null
+      "change_pct": 0.8,
+      "ext_change_pct": 0.34,
+      "source": "yahoo",
+      "ext_session": "pre"
     },
     "MU": {
       "price": 646.95,
-      "prev_close": 601.25,
-      "change_pct": 7.6,
-      "ext_change_pct": -0.2,
-      "source": "sina",
-      "ext_session": "post"
+      "prev_close": 646.95,
+      "change_pct": 0.0,
+      "source": "tencent",
+      "ext_session": "pre",
+      "ext_change_pct": null
     },
     "AMD": {
       "price": 424.54,
-      "prev_close": 406.03,
-      "change_pct": 4.56,
-      "ext_change_pct": -0.39,
-      "source": "sina",
-      "ext_session": "post"
+      "prev_close": 424.54,
+      "change_pct": 0.0,
+      "source": "tencent",
+      "ext_session": "pre",
+      "ext_change_pct": null
     },
     "LLY": {
       "price": 1392.38,
-      "prev_close": 1392.22,
-      "change_pct": 0.16,
+      "prev_close": 1392.38,
+      "change_pct": 0.0,
       "source": "tencent",
-      "ext_session": "post",
+      "ext_session": "pre",
       "ext_change_pct": null
     },
     "TSM": {
       "price": 353.34,
-      "prev_close": 342.34,
-      "change_pct": 3.21,
-      "ext_change_pct": -0.11,
-      "source": "sina",
-      "ext_session": "post"
+      "prev_close": 353.34,
+      "change_pct": 0.0,
+      "source": "tencent",
+      "ext_session": "pre",
+      "ext_change_pct": null
     },
     "IBKR": {
       "price": 78.23,
-      "prev_close": 74.74,
-      "change_pct": 4.67,
-      "ext_change_pct": 0.73,
-      "source": "sina",
-      "ext_session": "post"
+      "prev_close": 78.23,
+      "change_pct": 0.0,
+      "source": "tencent",
+      "ext_session": "pre",
+      "ext_change_pct": null
     },
     "BE": {
       "price": 163.02,
-      "prev_close": 152.89,
-      "change_pct": 6.63,
-      "ext_change_pct": -0.32,
-      "source": "sina",
-      "ext_session": "post"
+      "prev_close": 163.02,
+      "change_pct": 0.0,
+      "source": "tencent",
+      "ext_session": "pre",
+      "ext_change_pct": null
     },
     "HK700": {
-      "price": 352.2,
-      "prev_close": 341.0,
-      "change_pct": 3.284,
+      "price": 359.0,
+      "prev_close": 352.0,
+      "change_pct": 1.989,
       "source": "sina",
       "ext_session": null,
       "ext_change_pct": null
     },
     "HK9992": {
-      "price": 141.0,
-      "prev_close": 138.1,
-      "change_pct": 2.1,
+      "price": 139.9,
+      "prev_close": 141.2,
+      "change_pct": -0.921,
       "source": "sina",
       "ext_session": null,
       "ext_change_pct": null
