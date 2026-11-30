@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-28T02:27:18.491Z",
-  "updated_at_beijing": "2026-11-28 10:27",
+  "updated_at": "2026-11-30T08:13:13.299Z",
+  "updated_at_beijing": "2026-11-30 16:13",
   "cash": 2500,
   "cash_ideal": 10,
   "holdings": [
@@ -26,13 +26,6 @@
       "ideal": 10
     },
     {
-      "sym": "GOOGL",
-      "name": "Alphabet",
-      "shares": 26,
-      "cost": 169.39,
-      "ideal": 10
-    },
-    {
       "sym": "GEV",
       "name": "GE Vernova",
       "shares": 9,
@@ -40,26 +33,21 @@
       "ideal": 12
     },
     {
+      "sym": "GOOGL",
+      "name": "谷歌",
+      "shares": 16,
+      "cost": 169.39,
+      "ideal": 10
+    },
+    {
       "sym": "NVDA",
-      "name": "NVIDIA Corporation",
+      "name": "英伟达",
       "shares": 18,
       "cost": 170,
       "ideal": 10
     }
   ],
   "watch": [
-    {
-      "sym": "MU",
-      "name": "Micron Technology, Inc.",
-      "cost_line": 700,
-      "ideal": 5
-    },
-    {
-      "sym": "BRK.B",
-      "name": "Berkshire Hathaway Inc",
-      "cost_line": 0,
-      "ideal": 25
-    },
     {
       "sym": "LLY",
       "name": "礼来",
@@ -83,6 +71,18 @@
       "name": "盈透证券",
       "cost_line": 0,
       "ideal": null
+    },
+    {
+      "sym": "MU",
+      "name": "美光科技",
+      "cost_line": 700,
+      "ideal": 5
+    },
+    {
+      "sym": "BRK.B",
+      "name": "伯克希尔-B",
+      "cost_line": 480,
+      "ideal": 15
     }
   ]
 }
