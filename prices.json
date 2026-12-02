@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-02T21:34:16Z",
-  "updated_at_beijing": "2026-12-03 05:34",
+  "updated_at": "2026-12-02T23:38:07Z",
+  "updated_at_beijing": "2026-12-03 07:38",
   "source": "mixed",
   "prices": {
     "RKLB": {
@@ -14,16 +14,16 @@
     "TSLA": {
       "price": 424.59,
       "prev_close": 424.46,
-      "change_pct": 0.13,
-      "source": "tencent",
-      "ext_session": "post",
-      "ext_change_pct": null
+      "change_pct": 0.03,
+      "ext_change_pct": -0.23,
+      "source": "yahoo",
+      "ext_session": "post"
     },
     "GEV": {
       "price": 819.28,
       "prev_close": 802.72,
       "change_pct": 2.06,
-      "ext_change_pct": -0.1,
+      "ext_change_pct": -1.06,
       "source": "sina",
       "ext_session": "post"
     },
@@ -31,7 +31,7 @@
       "price": 291.63,
       "prev_close": 299.98,
       "change_pct": -2.78,
-      "ext_change_pct": -0.13,
+      "ext_change_pct": -0.46,
       "source": "sina",
       "ext_session": "post"
     },
@@ -55,7 +55,7 @@
       "price": 151.72,
       "prev_close": 156.42,
       "change_pct": -3.0,
-      "ext_change_pct": -0.1,
+      "ext_change_pct": -0.9,
       "source": "sina",
       "ext_session": "post"
     },
@@ -63,7 +63,7 @@
       "price": 719.51,
       "prev_close": 731.58,
       "change_pct": -1.65,
-      "ext_change_pct": -0.19,
+      "ext_change_pct": -1.06,
       "source": "sina",
       "ext_session": "post"
     },
@@ -71,7 +71,7 @@
       "price": 457.75,
       "prev_close": 463.7,
       "change_pct": -1.28,
-      "ext_change_pct": 0.05,
+      "ext_change_pct": -1.22,
       "source": "sina",
       "ext_session": "post"
     },
@@ -79,7 +79,7 @@
       "price": 1410.55,
       "prev_close": 1376.94,
       "change_pct": 2.44,
-      "ext_change_pct": 0.14,
+      "ext_change_pct": 0.33,
       "source": "sina",
       "ext_session": "post"
     },
@@ -87,7 +87,7 @@
       "price": 370.61,
       "prev_close": 378.32,
       "change_pct": -2.04,
-      "ext_change_pct": -0.01,
+      "ext_change_pct": -0.81,
       "source": "sina",
       "ext_session": "post"
     },
