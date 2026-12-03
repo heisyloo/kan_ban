@@ -1,110 +1,110 @@
 {
-  "updated_at": "2026-12-03T19:30:01Z",
-  "updated_at_beijing": "2026-12-04 03:30",
+  "updated_at": "2026-12-03T21:32:34Z",
+  "updated_at_beijing": "2026-12-04 05:32",
   "source": "mixed",
   "prices": {
     "RKLB": {
-      "price": 60.34,
+      "price": 60.13,
       "prev_close": 58.56,
-      "change_pct": 3.04,
-      "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "change_pct": 2.68,
+      "ext_change_pct": 3.08,
+      "source": "yahoo",
+      "ext_session": "post"
     },
     "TSLA": {
-      "price": 425.17,
+      "price": 424.76,
       "prev_close": 424.59,
-      "change_pct": 0.58,
+      "change_pct": 0.17,
       "source": "tencent",
-      "ext_session": null,
+      "ext_session": "post",
       "ext_change_pct": null
     },
     "GEV": {
-      "price": 848.19,
+      "price": 841.39,
       "prev_close": 819.28,
-      "change_pct": 3.53,
+      "change_pct": 2.7,
+      "ext_change_pct": 0.73,
       "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "ext_session": "post"
     },
     "GOOGL": {
-      "price": 290.73,
+      "price": 291.71,
       "prev_close": 291.63,
-      "change_pct": -0.9,
+      "change_pct": 0.08,
       "source": "tencent",
-      "ext_session": null,
+      "ext_session": "post",
       "ext_change_pct": null
     },
     "SPCX": {
-      "price": 139.29,
+      "price": 138.74,
       "prev_close": 139.87,
-      "change_pct": -0.58,
+      "change_pct": -1.13,
       "source": "tencent",
-      "ext_session": null,
+      "ext_session": "post",
       "ext_change_pct": null
     },
     "BRK.B": {
       "price": 573.83,
       "prev_close": 575.96,
       "change_pct": -0.37,
-      "source": "yahoo",
+      "source": "stale",
       "ext_session": null,
       "ext_change_pct": null
     },
     "NVDA": {
-      "price": 149.42,
+      "price": 150.57,
       "prev_close": 151.72,
-      "change_pct": -2.3,
+      "change_pct": -1.15,
       "source": "tencent",
-      "ext_session": null,
+      "ext_session": "post",
       "ext_change_pct": null
     },
     "MU": {
-      "price": 753.78,
+      "price": 761.1,
       "prev_close": 719.51,
-      "change_pct": 4.76,
+      "change_pct": 5.78,
+      "ext_change_pct": 1.07,
       "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "ext_session": "post"
     },
     "AMD": {
-      "price": 482.83,
+      "price": 490.43,
       "prev_close": 457.75,
-      "change_pct": 5.48,
+      "change_pct": 7.14,
+      "ext_change_pct": 0.36,
       "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "ext_session": "post"
     },
     "LLY": {
-      "price": 1389.52,
+      "price": 1390.95,
       "prev_close": 1410.55,
-      "change_pct": -1.49,
+      "change_pct": -1.39,
+      "ext_change_pct": 0.0,
       "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "ext_session": "post"
     },
     "TSM": {
-      "price": 374.82,
+      "price": 376.05,
       "prev_close": 370.61,
-      "change_pct": 1.14,
+      "change_pct": 1.47,
+      "ext_change_pct": 0.52,
       "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "ext_session": "post"
     },
     "IBKR": {
-      "price": 77.05,
+      "price": 77.15,
       "prev_close": 76.61,
-      "change_pct": 0.44,
+      "change_pct": 0.54,
       "source": "tencent",
-      "ext_session": null,
+      "ext_session": "post",
       "ext_change_pct": null
     },
     "BE": {
-      "price": 228.58,
+      "price": 227.18,
       "prev_close": 225.79,
-      "change_pct": 1.24,
-      "source": "sina",
-      "ext_session": null,
+      "change_pct": 1.39,
+      "source": "tencent",
+      "ext_session": "post",
       "ext_change_pct": null
     },
     "HK700": {
@@ -200,6 +200,11 @@
         "d": "2026-12-02",
         "pnl": 217.38,
         "pct": 0.34
+      },
+      {
+        "d": "2026-12-03",
+        "pnl": 707.83,
+        "pct": 1.12
       }
     ]
   }
