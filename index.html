@@ -2167,9 +2167,10 @@ function prGoldBackHTML(bright, shade, blur) {
     + '</div>';
   return h;
 }
-function prCardFrontHTML(p, compact) {
+function prCardFrontHTML(p, cardW, compact) {
   var num = ('0' + p.n).slice(-2);
-  var illus = '<svg class="pr-illus" viewBox="0 0 96 72" width="' + (compact ? 48 : 128) + '" height="' + (compact ? 36 : 96) + '" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="color:' + (p.warn ? 'var(--down)' : 'var(--text)') + ';">' + p.art + '</svg>';
+  var iw = Math.round(cardW / 3), ih = Math.round(iw * 72 / 96); /* 插图宽 = 卡片宽的三分之一 */
+  var illus = '<svg class="pr-illus" viewBox="0 0 96 72" width="' + iw + '" height="' + ih + '" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="color:' + (p.warn ? 'var(--down)' : 'var(--text)') + ';">' + p.art + '</svg>';
   var h = '<div class="pr-cardface' + (p.warn ? ' warn' : '') + (compact ? ' compact' : '') + '">'
     + '<div class="pr-num-block"><div class="pr-num-wrap"><span class="pr-num">' + num + '</span><span class="pr-tag ' + p.tag + '">' + p.cat + '</span></div></div>'
     + '<div class="pr-text-block">' + illus + '<p class="pr-key">' + p.key + '</p>' + (p.sub ? '<p class="pr-sub">' + p.sub + '</p>' : '') + '</div>'
@@ -2221,7 +2222,7 @@ function prBuildCarousel() {
       inner.className = 'pr-flip-inner';
       var front = document.createElement('div');
       front.className = 'pr-face';
-      front.innerHTML = prCardFrontHTML(p, bright);
+      front.innerHTML = prCardFrontHTML(p, prGeo.w, bright);
       var back = document.createElement('div');
       back.className = 'pr-face pr-front-face';
       back.innerHTML = prGoldBackHTML(bright, 0, false);
@@ -2390,7 +2391,7 @@ function prBuildFan() {
       card.className = 'pr-fan-card';
       card.setAttribute('data-idx', String(idx));
       card.setAttribute('aria-label', '原则 ' + ('0' + p.n).slice(-2) + '：' + p.key);
-      card.innerHTML = prCardFrontHTML(p, prFanGeo.compact);
+      card.innerHTML = prCardFrontHTML(p, prFanGeo.w, prFanGeo.compact);
       card.addEventListener('pointerdown', function (e) { prFanPointerDown(e, idx, card); });
       card.addEventListener('pointermove', function (e) { prFanPointerMove(e, idx, card); });
       card.addEventListener('pointerup', function (e) { prFanPointerUp(e, idx, card); });
@@ -2489,7 +2490,7 @@ function prSendTopToBack(from) {
   fly.style.boxShadow = FAN_SHADOW;
   fly.style.transform = from;
   fly.style.transition = 'none';
-  fly.innerHTML = prCardFrontHTML(p, prFanGeo.compact);
+  fly.innerHTML = prCardFrontHTML(p, prFanGeo.w, prFanGeo.compact);
   stage.appendChild(fly);
   prFly.el = fly;
   var exitMag = (prFanGeo.left + prFanGeo.w + 140) * 2 / 3; /* 飞出路径减三分之一，方向不变 */
