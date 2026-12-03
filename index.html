@@ -2509,7 +2509,7 @@ function prSendTopToBack(from) {
         if (doneEl) doneEl.style.transition = ''; /* 拖拽开始时被设为 none，回来后须恢复，否则这张牌之后补位不再有过渡动画、直接跳变 */
       }, 520);
       prReturnTimers.push(back);
-    }, 400); /* 飞出后停 400ms 再滑回，和飞出接上 */
+    }, 100); /* 飞出后只停 100ms 再滑回，和飞出接上 */
     prReturnTimers.push(dwell);
   }, 470);
 }
