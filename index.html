@@ -2129,7 +2129,7 @@ var prGeo = { w: 320, h: 408, r: 656, compact: false };
 var prBuiltCompact = null, prCardEls = [];
 var prAnimId = 0, prDrag = null, prSuppressClick = false;
 var prFanOrder = [], prFanGeo = { w: 320, h: 408, left: 0, top: 0, height: 545, compact: false };
-var prFanEls = [], prFanBuilt = false, prFly = null, prFanDrag = null, prReturnQueue = [], prReturnTimers = [];
+var prFanEls = [], prFanBuilt = false, prFly = null, prFanDrag = null, prReturnQueue = [], prReturnTimers = [], prReturnEls = [];
 
 function prShuffle(n) {
   var a = [], i, j, t;
@@ -2365,7 +2365,7 @@ function prMeasureFan() {
   var compact = s < 560, w, h;
   if (!compact) { w = 320; h = 408; }
   else {
-    w = Math.floor(Math.min(300, Math.max(150, (s - 20) / (1 + 1.275 * FAN_SIN + 0.1125))));
+    w = Math.floor(Math.min(300, Math.max(150, (s * 1.15 - 20) / (1 + 1.275 * FAN_SIN + 0.1125)))); /* 移动端牌放大：扇形允许向右多占 15% 宽度，最前面的牌完整可见、只切掉最后两三条窄边 */
     h = Math.max(232, Math.round(w * 1.275));
   }
   var leftExtent = w;
@@ -2477,35 +2477,52 @@ function prSendTopToBack(from) {
   fly.innerHTML = prCardFrontHTML(p, prFanGeo.compact);
   stage.appendChild(fly);
   prFly.el = fly;
-  var exit = 'translate(' + (-(prFanGeo.left + prFanGeo.w + 140)) + 'px, ' + Math.round(prFanGeo.h * 0.36) + 'px) rotate(-48deg)';
+  var exitMag = (prFanGeo.left + prFanGeo.w + 140) * 2 / 3; /* 飞出路径减三分之一，方向不变 */
+  var exit = 'translate(' + (-exitMag.toFixed(1)) + 'px, ' + Math.round(prFanGeo.h * 0.36 * 2 / 3) + 'px) rotate(-48deg)';
   prRafFn(function () {
     prRafFn(function () {
       if (!prFly || !prFly.el) return;
-      prFly.el.style.transition = 'transform 620ms ' + FAN_EASE;
+      prFly.el.style.transition = 'transform 410ms ' + FAN_EASE; /* 路径短了，时间同比例缩短，速度不变 */
       prFly.el.style.transform = exit;
     });
   });
   prFly.timer = setTimeout(function () {
     var done = prFly ? prFly.idx : idx;
-    if (prFly && prFly.el && prFly.el.parentNode) prFly.el.parentNode.removeChild(prFly.el);
+    var flyEl = prFly ? prFly.el : null;
     prFly = null;
-    prReturnQueue.push(done); /* 飞出去的牌在外面停 400ms 再回到底部，和飞出接上，不要断档 */
-    var rt = setTimeout(function () {
-      var r = prReturnQueue.shift();
-      if (r === undefined) return;
-      prFanOrder = prFanOrder.concat([r]);
-      prRenderFan();
-      var doneEl = prFanEls[r];
-      if (doneEl) doneEl.style.transition = ''; /* 拖拽开始时被设为 none，回来后须恢复，否则这张牌之后补位不再有过渡动画、直接跳变 */
-    }, 400);
-    prReturnTimers.push(rt);
-  }, 680);
+    if (!flyEl) return;
+    prReturnQueue.push(done);
+    prReturnEls.push(flyEl);
+    var dwell = setTimeout(function () {
+      var slot = prFanOrder.length + prReturnQueue.indexOf(done); /* 回到底部的位置（当前队尾，排队在前的先回） */
+      flyEl.style.transition = 'transform 500ms ' + FAN_EASE;
+      flyEl.style.zIndex = String(20 - slot); /* 滑回时从牌叠下方回去，终点和原牌位置、层级一致，路径连贯 */
+      flyEl.style.transform = prFanSlotTransform(slot, prFanGeo.w);
+      var back = setTimeout(function () {
+        if (flyEl.parentNode) flyEl.parentNode.removeChild(flyEl);
+        var ei = prReturnEls.indexOf(flyEl); if (ei >= 0) prReturnEls.splice(ei, 1);
+        var r = prReturnQueue.shift();
+        if (r === undefined) return;
+        prFanOrder = prFanOrder.concat([r]);
+        prRenderFan();
+        var doneEl = prFanEls[r];
+        if (doneEl) doneEl.style.transition = ''; /* 拖拽开始时被设为 none，回来后须恢复，否则这张牌之后补位不再有过渡动画、直接跳变 */
+      }, 520);
+      prReturnTimers.push(back);
+    }, 400); /* 飞出后停 400ms 再滑回，和飞出接上 */
+    prReturnTimers.push(dwell);
+  }, 470);
 }
 function prClearReturns() {
   var i;
   for (i = 0; i < prReturnTimers.length; i++) clearTimeout(prReturnTimers[i]);
   prReturnTimers = [];
   prReturnQueue = [];
+  for (i = 0; i < prReturnEls.length; i++) {
+    var el = prReturnEls[i];
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+  }
+  prReturnEls = [];
 }
 
 /* ---------- 模式切换 / 入口 ---------- */
