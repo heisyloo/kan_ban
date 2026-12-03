@@ -322,7 +322,7 @@
   <section id="boardView">
     <div class="hero">
       <div class="hero-top">
-        <div class="hero-label"><span class="status-dot"></span><span id="heroStatus">总资产 · USD · 价格实时更新 · 行情 —</span></div>
+        <div class="hero-label"><span class="status-dot"></span><span id="heroStatus">总资产 · USD · 更新于 —</span></div>
         <button id="refreshBtn" class="btn-ghost" type="button"><span class="refresh-icon">↻</span> <span class="refresh-text">刷新价格</span></button>
       </div>
       <div class="hero-value"><span id="kpiAssets">—</span><button id="maskBtn" class="eye-btn" type="button" aria-label="隐藏金额" title="隐藏金额"></button></div>
@@ -1343,7 +1343,7 @@ function render() {
   var noDollar = window.innerWidth <= 640;
   var fAmt = noDollar ? fmtAmtNoDollar : fmtAmt;
   var fSignedAmt = noDollar ? fmtSignedAmtNoDollar : fmtSignedAmt;
-  $('kpiAssets').textContent = fmtAmt(c.totalAssets);
+  $('kpiAssets').textContent = fAmt(c.totalAssets);
   $('kpiPrincipal').textContent = fAmt(PRINCIPAL);
   $('kpiCash').textContent = fAmt(CASH);
   var pnlEl = $('kpiPnl');
@@ -1360,8 +1360,8 @@ function render() {
 
   $('priceNote').classList.toggle('hidden', !usingFallback);
   $('heroStatus').textContent = (!usingFallback && priceUpdatedAt)
-    ? ('总资产 · USD · 价格实时更新 · 行情更新于 ' + beijingTime(priceUpdatedAt) + '（北京时间）')
-    : '总资产 · USD · 价格实时更新 · 行情 —';
+    ? ('总资产 · USD · 更新于 ' + beijingTime(priceUpdatedAt) + '（北京时间）')
+    : '总资产 · USD · 更新于 —';
   var srcLabel = { yahoo: 'Yahoo', stooq: 'Stooq', mixed: 'Yahoo/Stooq' }[priceSource] || '本地兜底';
   $('sourceLine').textContent = (!usingFallback && priceUpdatedAt)
     ? ('行情来源：' + srcLabel + ' · 最近刷新 ' + beijingDateTime(priceUpdatedAt))
