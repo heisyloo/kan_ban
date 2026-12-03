@@ -211,23 +211,23 @@
 </style>
 <style>
   /* ============ 底部 Dock（对齐 Muse 版，2026-11-27） ============ */
-  .dock-spacer { height: 112px; }
+  .dock-spacer { height: 134px; }
   .dock-nav { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 100;
-    display: flex; align-items: flex-end; gap: 10px; padding: 10px; height: 68px;
+    display: flex; align-items: flex-end; gap: 12px; padding: 12px; height: 82px;
     background: rgba(255,255,255,0.55);
     backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid rgba(221,227,221,0.9); border-radius: 22px;
+    border: 1px solid rgba(221,227,221,0.9); border-radius: 26px;
     box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
   @media (prefers-color-scheme: dark) {
     .dock-nav { background: rgba(35,30,24,0.58); border-color: rgba(201,169,106,0.12); }
   }
-  .dock-btn { position: relative; flex: none; width: 48px; height: 48px; padding: 0;
-    border: 1px solid var(--border); border-radius: 12px; background: var(--dock-plate); color: var(--gold-text); cursor: pointer;
+  .dock-btn { position: relative; flex: none; width: 58px; height: 58px; padding: 0;
+    border: 1px solid var(--border); border-radius: 14px; background: var(--dock-plate); color: var(--gold-text); cursor: pointer;
     display: flex; align-items: center; justify-content: center; }
   .dock-btn svg { width: 70%; height: 70%; display: block; }
   .dock-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-  .dock-btn .dock-dot { position: absolute; bottom: -7px; left: 50%; transform: translateX(-50%);
-    width: 4px; height: 4px; border-radius: 1px; background: var(--gold); display: none; }
+  .dock-btn .dock-dot { position: absolute; bottom: -8.5px; left: 50%; transform: translateX(-50%);
+    width: 5px; height: 5px; border-radius: 1.2px; background: var(--gold); display: none; }
   .dock-btn.active .dock-dot { display: block; }
   /* ============ 投资人持仓卡片（机会页） ============ */
   .inv-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 32px; align-items: start; }
@@ -1664,7 +1664,7 @@ $('tabWatch').addEventListener('click', function () { setListTab('watch'); });
 /* ================= 底部 Dock（对齐 Muse 版） ================= */
 /* 放大：苹果专利 US 7,434,177 余弦平方衰减；弹簧：Magic UI 参数
    mass 0.1、stiffness 150、damping 12，rAF 循环、2ms 子步半隐式欧拉积分 */
-var DOCK_BASE = 48, DOCK_MAX = 80, DOCK_W = 95;
+var DOCK_BASE = 58, DOCK_MAX = 96, DOCK_W = 114;
 var dockCenters = null;
 var dockRaf = 0;
 var dockReduced = false;
