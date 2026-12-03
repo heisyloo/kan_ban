@@ -1343,6 +1343,7 @@ function render() {
   var noDollar = window.innerWidth <= 640;
   var fAmt = noDollar ? fmtAmtNoDollar : fmtAmt;
   var fSignedAmt = noDollar ? fmtSignedAmtNoDollar : fmtSignedAmt;
+  var fMoney = noDollar ? fmtMoneyNoDollar : fmtMoney;
   $('kpiAssets').textContent = fAmt(c.totalAssets);
   $('kpiPrincipal').textContent = fAmt(PRINCIPAL);
   $('kpiCash').textContent = fAmt(CASH);
@@ -1381,16 +1382,16 @@ function render() {
       var color = DONUT_COLORS[r.sym] || '#7e939e';
       if (r.type === 'hold') {
         html += '<tr><td><div class="code-cell"><span class="rank-dot" style="background:' + color + ';color:' + dotText(color) + '">' + (i + 1) + '</span><span><b>' + r.sym + '</b><div class="sub">' + (NAMES[r.sym] || r.sym) + '</div></span></div></td>'
-          + '<td class="num">' + (r.price === null ? '—' : fmtMoney(r.price)) + '<div class="sub ' + (r.change === null ? '' : (r.change >= 0 ? 'up' : 'down')) + '">' + (r.change === null ? '—' : fmtPct(r.change)) + '</div></td>'
-          + '<td class="num">' + fmtNum(r.shares) + ' × ' + fmtAmt(r.cost) + '<div class="sub">本金 ' + fmtAmt(r.principal) + '</div></td>'
-          + '<td class="num">' + fmtAmt(r.value) + '<div class="mini-bar"><span style="width:' + (r.weight * 100).toFixed(2) + '%"></span></div><div class="sub">' + (r.weight * 100).toFixed(1) + '%（理想 ' + r.ideal + '%）</div></td>'
-          + '<td class="num ' + (r.dayPnl === null ? '' : (r.dayPnl >= 0 ? 'up' : 'down')) + '">' + (r.dayPnl === null ? '—' : fmtSignedAmt(r.dayPnl) + '<div class="sub">(' + fmtPct(r.dayPnlPct) + ')</div>') + '</td>'
-          + '<td class="num ' + (r.pnl >= 0 ? 'up' : 'down') + '">' + fmtSignedAmt(r.pnl) + '<div class="sub">(' + fmtPct(r.pnl / r.principal) + ')</div></td></tr>';
+          + '<td class="num">' + (r.price === null ? '—' : fMoney(r.price)) + '<div class="sub ' + (r.change === null ? '' : (r.change >= 0 ? 'up' : 'down')) + '">' + (r.change === null ? '—' : fmtPct(r.change)) + '</div></td>'
+          + '<td class="num">' + fmtNum(r.shares) + ' × ' + fAmt(r.cost) + '<div class="sub">本金 ' + fAmt(r.principal) + '</div></td>'
+          + '<td class="num">' + fAmt(r.value) + '<div class="mini-bar"><span style="width:' + (r.weight * 100).toFixed(2) + '%"></span></div><div class="sub">' + (r.weight * 100).toFixed(1) + '%（理想 ' + r.ideal + '%）</div></td>'
+          + '<td class="num ' + (r.dayPnl === null ? '' : (r.dayPnl >= 0 ? 'up' : 'down')) + '">' + (r.dayPnl === null ? '—' : fSignedAmt(r.dayPnl) + '<div class="sub">(' + fmtPct(r.dayPnlPct) + ')</div>') + '</td>'
+          + '<td class="num ' + (r.pnl >= 0 ? 'up' : 'down') + '">' + fSignedAmt(r.pnl) + '<div class="sub">(' + fmtPct(r.pnl / r.principal) + ')</div></td></tr>';
       } else {
         html += '<tr class="cash-row"><td><div class="code-cell"><span class="cash-emoji">💵</span><span><b>现金</b><div class="sub">现金 (USD)</div></span></div></td>'
           + '<td class="num">—</td>'
-          + '<td class="num">' + fmtAmt(CASH) + '<div class="sub">可用现金</div></td>'
-          + '<td class="num">' + fmtAmt(CASH) + '<div class="mini-bar"><span style="width:' + (r.weight * 100).toFixed(2) + '%"></span></div><div class="sub">' + (r.weight * 100).toFixed(1) + '%（理想 ' + r.ideal + '%）</div></td>'
+          + '<td class="num">' + fAmt(CASH) + '<div class="sub">可用现金</div></td>'
+          + '<td class="num">' + fAmt(CASH) + '<div class="mini-bar"><span style="width:' + (r.weight * 100).toFixed(2) + '%"></span></div><div class="sub">' + (r.weight * 100).toFixed(1) + '%（理想 ' + r.ideal + '%）</div></td>'
           + '<td class="num">不计盈亏</td>'
           + '<td class="num">不计盈亏</td></tr>';
       }
@@ -1399,11 +1400,11 @@ function render() {
     var base = items.length;
     c.watchRows.forEach(function (w, i) {
       html += '<tr class="watch"><td><div class="code-cell"><span class="rank-dot" style="background:#9ca3af">' + (base + 1 + i) + '</span><span><b>' + w.sym + '</b><div class="sub">' + (NAMES[w.sym] || w.sym) + '</div></span></div></td>'
-        + '<td class="num"><span class="watch-price">' + (w.price === null ? '—' : fmtMoney(w.price)) + '</span><div class="sub">' + (w.change === null ? '—' : fmtPct(w.change)) + '</div></td>'
-        + '<td class="num">0 × ' + fmtAmt(w.costLine) + '<div class="sub">本金 ' + fmtAmt(0) + '</div></td>'
-        + '<td class="num">' + fmtAmt(0) + '<div class="mini-bar"><span style="width:0%;background:#9ca3af"></span></div><div class="sub">0.0%（理想 ' + w.ideal + '%）</div></td>'
-        + '<td class="num" style="color:#6b7280">' + fmtSignedAmt(0) + '<div class="sub">(—)</div></td>'
-        + '<td class="num" style="color:#6b7280">' + fmtSignedAmt(0) + '<div class="sub">(—)</div></td></tr>';
+        + '<td class="num"><span class="watch-price">' + (w.price === null ? '—' : fMoney(w.price)) + '</span><div class="sub">' + (w.change === null ? '—' : fmtPct(w.change)) + '</div></td>'
+        + '<td class="num">0 × ' + fAmt(w.costLine) + '<div class="sub">本金 ' + fAmt(0) + '</div></td>'
+        + '<td class="num">' + fAmt(0) + '<div class="mini-bar"><span style="width:0%;background:#9ca3af"></span></div><div class="sub">0.0%（理想 ' + w.ideal + '%）</div></td>'
+        + '<td class="num" style="color:#6b7280">' + fSignedAmt(0) + '<div class="sub">(—)</div></td>'
+        + '<td class="num" style="color:#6b7280">' + fSignedAmt(0) + '<div class="sub">(—)</div></td></tr>';
     });
   }
   $('holdingsBody').innerHTML = html;
