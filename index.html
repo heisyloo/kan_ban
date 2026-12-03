@@ -767,6 +767,16 @@ function lsSet(k, v) {
 var masked = true;  // 默认掩码（对齐 Muse 版）：每次打开都从掩码开始，不再读/写本地保存状态
 function fmtAmt(n, d) { return masked ? '****' : fmtMoney(n, d); }
 function fmtSignedAmt(n, d) { return masked ? '****' : fmtSigned(n, d); }
+function fmtMoneyNoDollar(n, d) {
+  if (d === undefined) d = 2;
+  return (n < 0 ? '-' : '') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+function fmtSignedNoDollar(n, d) {
+  if (d === undefined) d = 2;
+  return (n >= 0 ? '+' : '-') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+function fmtAmtNoDollar(n, d) { return masked ? '****' : fmtMoneyNoDollar(n, d); }
+function fmtSignedAmtNoDollar(n, d) { return masked ? '****' : fmtSignedNoDollar(n, d); }
 
 /* ================= 行情 ================= */
 var prices = {};
@@ -1330,18 +1340,21 @@ function setListTab(t) { listTab = t; render(); }
 function render() {
   var c = compute();
 
+  var noDollar = window.innerWidth <= 640;
+  var fAmt = noDollar ? fmtAmtNoDollar : fmtAmt;
+  var fSignedAmt = noDollar ? fmtSignedAmtNoDollar : fmtSignedAmt;
   $('kpiAssets').textContent = fmtAmt(c.totalAssets);
-  $('kpiPrincipal').textContent = fmtAmt(PRINCIPAL);
-  $('kpiCash').textContent = fmtAmt(CASH);
+  $('kpiPrincipal').textContent = fAmt(PRINCIPAL);
+  $('kpiCash').textContent = fAmt(CASH);
   var pnlEl = $('kpiPnl');
-  pnlEl.textContent = fmtSignedAmt(c.totalPnl) + ' (' + fmtPct(c.totalPnl / PRINCIPAL) + ')';
+  pnlEl.textContent = fSignedAmt(c.totalPnl) + ' (' + fmtPct(c.totalPnl / PRINCIPAL) + ')';
   pnlEl.className = 'hero-stat-value ' + (c.totalPnl >= 0 ? 'up' : 'down');
   var dayEl = $('kpiDayPnl');
   if (c.totalDayPnl === null) {
     dayEl.textContent = '—';
     dayEl.className = 'hero-stat-value';
   } else {
-    dayEl.textContent = fmtSignedAmt(c.totalDayPnl) + ' (' + fmtPct(c.totalDayPnlPct) + ')';
+    dayEl.textContent = fSignedAmt(c.totalDayPnl) + ' (' + fmtPct(c.totalDayPnlPct) + ')';
     dayEl.className = 'hero-stat-value ' + (c.totalDayPnl >= 0 ? 'up' : 'down');
   }
 
