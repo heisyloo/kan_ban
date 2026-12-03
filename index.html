@@ -237,6 +237,13 @@
   .inv-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 32px; align-items: start; }
   .inv-toolbar { display: flex; justify-content: flex-end; margin-bottom: 12px; }
   .inv-grid .card { margin-bottom: 0; }
+  @media (max-width: 640px) {
+    .card { margin-bottom: 16px; }
+    .hero { margin-bottom: 16px; }
+    .charts-grid { gap: 16px; margin-bottom: 16px; }
+    .inv-grid { gap: 16px; margin-bottom: 16px; }
+    .usage { margin-bottom: 16px; }
+  }
   .inv-card h2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .inv-ret { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
   .inv-ret.up, .inv-ret.down { font-size: 14px; }
