@@ -2129,7 +2129,7 @@ var prGeo = { w: 320, h: 408, r: 656, compact: false };
 var prBuiltCompact = null, prCardEls = [];
 var prAnimId = 0, prDrag = null, prSuppressClick = false;
 var prFanOrder = [], prFanGeo = { w: 320, h: 408, left: 0, top: 0, height: 545, compact: false };
-var prFanEls = [], prFanBuilt = false, prFly = null, prFanDrag = null, prReturnQueue = [], prReturnTimers = [], prReturnEls = [];
+var prFanEls = [], prFanBuilt = false, prFly = null, prFanDrag = null, prReturnQueue = [], prReturnTimers = [], prReturnEls = [], prReturning = {};
 
 function prShuffle(n) {
   var a = [], i, j, t;
@@ -2186,8 +2186,8 @@ function prMeasureRing() {
   if (!compact) {
     w = Math.min(320, Math.max(230, s * 0.68)); h = 408; r = Math.min(2.05 * w, 1.15 * s);
   } else {
-    w = Math.round(Math.min(Math.max(s * 0.39, 108), 150, (s - 8) / 2.49));
-    h = Math.max(232, Math.round((w * 408) / 320)); r = Math.round(w * 1.55);
+    w = Math.round(Math.min(Math.max(s * 0.46, 108), 175, (s - 8) / 2.08));
+    h = Math.max(232, Math.round((w * 408) / 320)); r = Math.round(w * 1.2); /* 移动端抽卡中央牌放大（390px 屏约 140→165px）：圆环收紧、相邻牌仍完整落在屏内 */
   }
   prGeo = { w: w, h: h, r: r, compact: compact };
   if (stage) stage.style.height = (h + 30) + 'px';
@@ -2365,7 +2365,7 @@ function prMeasureFan() {
   var compact = s < 560, w, h;
   if (!compact) { w = 320; h = 408; }
   else {
-    w = Math.floor(Math.min(300, Math.max(150, (s * 1.15 - 20) / (1 + 1.275 * FAN_SIN + 0.1125)))); /* 移动端牌放大：扇形允许向右多占 15% 宽度，最前面的牌完整可见、只切掉最后两三条窄边 */
+    w = Math.floor(Math.min(300, Math.max(150, (s - 20) / (1 + 1.275 * FAN_SIN + 0.1125))));
     h = Math.max(232, Math.round(w * 1.275));
   }
   var leftExtent = w;
@@ -2414,9 +2414,24 @@ function prRenderFan() {
     el.style.zIndex = String(20 - slot);
     el.style.boxShadow = FAN_SHADOW;
     el.style.pointerEvents = slot === 0 ? 'auto' : 'none';
-    el.style.visibility = (prFly && prFly.idx === idx) ? 'hidden' : 'visible';
+    el.style.visibility = ((prFly && prFly.idx === idx) || prReturning[idx]) ? 'hidden' : 'visible';
     if (slot === 0) { el.classList.add('top'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); }
     else { el.classList.remove('top'); el.removeAttribute('role'); el.setAttribute('tabindex', '-1'); }
+  }
+  /* 不在牌叠里的牌去掉按钮角色（飞出去的牌不再是顶牌，无障碍树里不应还占着顶牌位置） */
+  for (var ai = 0; ai < prFanEls.length; ai++) {
+    if (!prFanEls[ai] || prFanOrder.indexOf(ai) >= 0) continue;
+    prFanEls[ai].removeAttribute('role');
+    prFanEls[ai].setAttribute('tabindex', '-1');
+  }
+  /* 滑回中的克隆落点实时跟随原牌的真实槽位（期间又滑走一张时槽位会前移一位） */
+  for (var rIdx in prReturning) {
+    var ret = prReturning[rIdx];
+    if (!ret || !ret.gliding || !ret.fly) continue;
+    var rSlot = prFanOrder.indexOf(parseInt(rIdx, 10));
+    if (rSlot < 0) continue;
+    ret.fly.style.transform = prFanSlotTransform(rSlot, prFanGeo.w);
+    ret.fly.style.zIndex = String(20 - rSlot);
   }
 }
 function prFanDragTransform(dx, dy) {
@@ -2494,24 +2509,48 @@ function prSendTopToBack(from) {
     prReturnQueue.push(done);
     prReturnEls.push(flyEl);
     var dwell = setTimeout(function () {
-      var slot = prFanOrder.length + prReturnQueue.indexOf(done); /* 回到底部的位置（当前队尾，排队在前的先回） */
+      /* 滑回开始：原牌先以隐藏方式接回队尾，克隆落点实时跟随其真实槽位；滑回完成克隆卸载的同帧原牌显形，同一张牌任何时刻只出现一次 */
+      prFanOrder = prFanOrder.concat([done]);
+      prReturning[done] = { fly: flyEl, ready: false, gliding: false };
+      prRenderFan();
+      var slot = prFanOrder.indexOf(done);
       flyEl.style.transition = 'transform 500ms ' + FAN_EASE;
       flyEl.style.zIndex = String(20 - slot); /* 滑回时从牌叠下方回去，终点和原牌位置、层级一致，路径连贯 */
       flyEl.style.transform = prFanSlotTransform(slot, prFanGeo.w);
-      var back = setTimeout(function () {
-        if (flyEl.parentNode) flyEl.parentNode.removeChild(flyEl);
-        var ei = prReturnEls.indexOf(flyEl); if (ei >= 0) prReturnEls.splice(ei, 1);
-        var r = prReturnQueue.shift();
-        if (r === undefined) return;
-        prFanOrder = prFanOrder.concat([r]);
-        prRenderFan();
-        var doneEl = prFanEls[r];
-        if (doneEl) doneEl.style.transition = ''; /* 拖拽开始时被设为 none，回来后须恢复，否则这张牌之后补位不再有过渡动画、直接跳变 */
-      }, 520);
-      prReturnTimers.push(back);
+      prReturning[done].gliding = true;
+      var onGlideEnd = function (ev) {
+        if (ev && ev.propertyName && ev.propertyName !== 'transform') return;
+        prMarkReturnReady(done);
+      };
+      flyEl.addEventListener('transitionend', onGlideEnd, { once: true });
+      prReturning[done].safety = setTimeout(function () { prMarkReturnReady(done); }, 2000);
+      prReturnTimers.push(prReturning[done].safety);
     }, 100); /* 飞出后只停 100ms 再滑回，和飞出接上 */
     prReturnTimers.push(dwell);
   }, 470);
+}
+function prMarkReturnReady(idx) {
+  var ret = prReturning[idx];
+  if (!ret) return;
+  ret.ready = true;
+  prTrySwap();
+}
+function prTrySwap() {
+  while (prReturnQueue.length) {
+    var head = prReturnQueue[0];
+    var ret = prReturning[head];
+    if (!ret || !ret.ready) return;
+    /* 接回：克隆卸载的同帧原牌显形，同一张牌任何时刻只出现一次 */
+    var flyEl = ret.fly;
+    if (ret.safety) clearTimeout(ret.safety);
+    if (flyEl && flyEl.parentNode) flyEl.parentNode.removeChild(flyEl);
+    var ei = prReturnEls.indexOf(flyEl); if (ei >= 0) prReturnEls.splice(ei, 1);
+    delete prReturning[head];
+    prReturnQueue.shift();
+    prRenderFan();
+    var doneEl = prFanEls[head];
+    if (doneEl) doneEl.style.transition = ''; /* 拖拽开始时被设为 none，回来后须恢复，否则这张牌之后补位不再有过渡动画、直接跳变 */
+  }
 }
 function prClearReturns() {
   var i;
@@ -2523,6 +2562,7 @@ function prClearReturns() {
     if (el && el.parentNode) el.parentNode.removeChild(el);
   }
   prReturnEls = [];
+  prReturning = {};
 }
 
 /* ---------- 模式切换 / 入口 ---------- */
