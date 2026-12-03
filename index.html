@@ -2566,7 +2566,21 @@ function prClearReturns() {
 }
 
 /* ---------- 模式切换 / 入口 ---------- */
+function prIsMobile() {
+  var wrap = document.querySelector('#principlesView .pr-stage-wrap');
+  var s = wrap ? wrap.clientWidth : 0;
+  if (!s) s = window.innerWidth || 0;
+  return s > 0 && s < 560;
+}
+function prSyncMobileMode() {
+  /* 移动端（舞台 < 560px）去掉模式切换按钮与圆周轮播，只留列表扇形牌叠 */
+  var tabs = document.querySelector('#principlesView .pr-mode-tabs');
+  var mobile = prIsMobile();
+  if (tabs) tabs.style.display = mobile ? 'none' : '';
+  if (mobile && prMode === 'draw') prSetMode('list');
+}
 function prSetMode(mode) {
+  if (mode === 'draw' && prIsMobile()) mode = 'list'; /* 移动端没有抽卡模式 */
   prMode = mode;
   var td = $('prTabDraw'), tl = $('prTabList');
   if (td) { td.classList.toggle('active', mode === 'draw'); td.setAttribute('aria-selected', mode === 'draw' ? 'true' : 'false'); }
@@ -2626,6 +2640,7 @@ function prOnViewShow() {
     }
     window.addEventListener('resize', function () {
       if ($('principlesView').classList.contains('hidden')) return;
+      prSyncMobileMode();
       if (prMode === 'draw') {
         prMeasureRing();
         if (prGeo.compact !== prBuiltCompact) prBuildCarousel(); else prUpdateCarousel();
@@ -2635,6 +2650,7 @@ function prOnViewShow() {
       }
     });
   }
+  prSyncMobileMode();
   prSetMode(prMode);
 }
 
