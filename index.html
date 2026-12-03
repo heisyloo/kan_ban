@@ -204,9 +204,9 @@
 .pr-back-motif { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 .pr-shade { position: absolute; inset: 0; transition: background-color 500ms cubic-bezier(0.22,1,0.36,1); }
 .pr-fan-stage { position: relative; }
-.pr-fan-card { position: absolute; transform-origin: 100% 100%; transition: transform 620ms cubic-bezier(0.22,1,0.36,1); }
+.pr-fan-card { position: absolute; transform-origin: 100% 100%; transition: transform 620ms cubic-bezier(0.22,1,0.36,1); will-change: transform; }
 .pr-fan-card.top { cursor: grab; touch-action: pan-y; }
-.pr-fly { position: absolute; transform-origin: 100% 100%; z-index: 30; pointer-events: none; }
+.pr-fly { position: absolute; transform-origin: 100% 100%; z-index: 30; pointer-events: none; will-change: transform; }
 @media (prefers-color-scheme: dark) {
   .pr-cardface.warn { background: #2b1715; }
   .pr-tag.mind { background: rgba(201,169,106,0.15); color: #C9A96A; }
@@ -2460,6 +2460,8 @@ function prSendTopToBack(from) {
   }
   prFly = { idx: idx };
   prFanOrder = prFanOrder.slice(1);
+  var origEl = prFanEls[idx];
+  if (origEl) origEl.style.visibility = 'hidden'; /* 飞出期间原牌必须隐藏，否则它会定在拖拽结束的位置、和飞走的克隆同时出现（重影） */
   prRenderFan();
   var stage = $('prFanStage');
   var p = PRINCIPLES[idx];
@@ -2489,6 +2491,8 @@ function prSendTopToBack(from) {
     prFly = null;
     prFanOrder = prFanOrder.concat([done]);
     prRenderFan();
+    var doneEl = prFanEls[done];
+    if (doneEl) doneEl.style.transition = ''; /* 拖拽开始时被设为 none，飞出后须恢复，否则这张牌之后补位不再有过渡动画、直接跳变 */
   }, 680);
 }
 
@@ -2516,6 +2520,7 @@ function prSetMode(mode) {
     prMeasureFan();
     if (!prFanBuilt) prBuildFan();
     prRenderFan();
+    for (var ci = 0; ci < prFanEls.length; ci++) { if (prFanEls[ci]) prFanEls[ci].style.transition = ''; } /* 切模式中途打断飞出时同样恢复 transition */
   }
 }
 function prOnViewShow() {
