@@ -2489,7 +2489,7 @@ function prSendTopToBack(from) {
     var done = prFly ? prFly.idx : idx;
     if (prFly && prFly.el && prFly.el.parentNode) prFly.el.parentNode.removeChild(prFly.el);
     prFly = null;
-    prReturnQueue.push(done); /* 飞出去的牌先在外面停留一拍再回到底部，不要刚飞出就立刻回来 */
+    prReturnQueue.push(done); /* 飞出去的牌在外面停 400ms 再回到底部，和飞出接上，不要断档 */
     var rt = setTimeout(function () {
       var r = prReturnQueue.shift();
       if (r === undefined) return;
@@ -2497,7 +2497,7 @@ function prSendTopToBack(from) {
       prRenderFan();
       var doneEl = prFanEls[r];
       if (doneEl) doneEl.style.transition = ''; /* 拖拽开始时被设为 none，回来后须恢复，否则这张牌之后补位不再有过渡动画、直接跳变 */
-    }, 1000);
+    }, 400);
     prReturnTimers.push(rt);
   }, 680);
 }
