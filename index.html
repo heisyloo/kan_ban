@@ -161,25 +161,66 @@
   .trend-toggle { background: none; border: none; color: var(--gold-text); font-size: 12px; cursor: pointer; padding: 0; font-family: inherit; white-space: nowrap; }
   .trend-row:last-child { border-bottom: none; }
   .footer { margin: 4px 0 24px; }
-  .principles { list-style: none; counter-reset: p; margin: 0; padding: 0; }
-  .principles li { counter-increment: p; display: flex; gap: 14px; font-weight: 400; color: var(--text); font-size: 15px;
-    line-height: 24.4px; padding: 18px 0;
-    border-bottom: 1px solid var(--border); }
-  .principles li:last-child { border-bottom: none; }
-  .principles li:first-child { padding-top: 4px; }
-  .principles li::before { content: counter(p, decimal-leading-zero); flex: none;
-    font-size: 20px; font-weight: 700; color: var(--gold-text); line-height: 1.4; padding-top: 1px; }
-  .principles .p-body { flex: 1; min-width: 0; }
-  .principles .p-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .principles .p-key { font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.55; }
-  .principles .p-sub { display: block; font-size: 13.5px; font-weight: 400; color: var(--dim); line-height: 1.65; margin-top: 3px; }
-  .principles .p-tag { flex: none; font-size: 11px; font-weight: 700; line-height: 1.4; padding: 3px 8px; border-radius: 999px; margin-top: 2px; }
-  .principles .p-tag.mind { background: var(--mind-bg); color: var(--mind-text); }
-  .principles .p-tag.disc { background: #e6f4ea; color: #0d7a4a; }
-  .principles .p-tag.stock { background: #e8effc; color: #2b5cb8; }
-  .principles .p-tag.warn { background: #fdecea; color: #c62f2f; }
-  .principles li.warn { background: #fdf3f2; border-left: 3px solid #d93a3a; margin: 0 -12px; padding: 18px 12px; }
-  #principlesView .card { padding: 20px; margin-top: 16px; }
+/* ================= 投资原则（对齐 Muse 版：抽卡圆周轮播 / 列表扇形牌叠） ================= */
+#principlesView:not(.hidden) { display: flex; flex-direction: column; min-height: calc(100vh - 350px); min-height: calc(100dvh - 350px); }
+.pr-mode-tabs .tab-btn { color: var(--dim); }
+.pr-mode-tabs .tab-btn.active { color: #171310; }
+.pr-stage-wrap { flex: 1; display: flex; flex-direction: column; }
+.pr-stage { margin: auto; width: 100%; position: relative; }
+.pr-ring-stage { perspective: 1500px; }
+.pr-ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.pr-card3d { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; cursor: pointer; }
+.pr-flip-inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 700ms cubic-bezier(0.22,1,0.36,1); animation: pr-flip-swell-in 700ms cubic-bezier(0.22,1,0.36,1); }
+.pr-flip-inner.is-flipped { transform: rotateY(180deg); animation-name: pr-flip-swell-out; }
+@keyframes pr-flip-swell-in { 0% { scale: 1; } 50% { scale: 1.05; } 100% { scale: 1; } }
+@keyframes pr-flip-swell-out { 0% { scale: 1; } 50% { scale: 1.05; } 100% { scale: 1; } }
+.pr-face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pr-front-face { transform: rotateY(180deg); }
+.pr-backplate { position: absolute; inset: 0; transform: rotateY(180deg) translateZ(1px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pr-cardface { display: flex; flex-direction: column; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); padding: 20px; box-sizing: border-box; }
+.pr-cardface.warn { border-left: 3px solid var(--down); background: #fdf3f2; }
+.pr-cardface.compact { padding: 10px; }
+.pr-num-block { display: flex; align-items: flex-start; justify-content: flex-end; }
+.pr-num-wrap { flex: none; text-align: right; }
+.pr-num { display: block; font-weight: 700; line-height: 1; color: var(--text); font-size: 34px; }
+.pr-tag { display: inline-block; border-radius: 999px; font-weight: 700; line-height: 1.4; letter-spacing: 0.08em; margin-top: 8px; padding: 2px 10px; font-size: 11px; }
+.pr-tag.mind { background: rgba(169,133,63,0.10); color: #A9853F; }
+.pr-tag.disc { background: rgba(13,122,74,0.10); color: #0d7a4a; }
+.pr-tag.stock { background: rgba(43,92,184,0.10); color: #2b5cb8; }
+.pr-tag.warn { background: rgba(198,47,47,0.10); color: #c62f2f; }
+.pr-text-block { margin-top: auto; padding-top: 16px; }
+.pr-illus { display: block; flex: none; }
+.pr-key { font-weight: 700; color: var(--text); font-size: 19px; line-height: 1.5; margin: 14px 0 0; }
+.pr-sub { color: var(--dim); font-size: 12.5px; line-height: 1.65; margin: 6px 0 0; }
+.pr-cardface.compact .pr-num { font-size: 20px; }
+.pr-cardface.compact .pr-tag { margin-top: 6px; padding: 1px 6px; font-size: 9.5px; }
+.pr-cardface.compact .pr-text-block { padding-top: 8px; }
+.pr-cardface.compact .pr-key { font-size: 13.5px; line-height: 1.4; margin-top: 6px; }
+.pr-cardface.compact .pr-sub { font-size: 10.5px; line-height: 1.45; margin-top: 4px; }
+.pr-gold { position: absolute; inset: 0; overflow: hidden; border-radius: 12px; }
+.pr-back-frame-outer { position: absolute; inset: 10px; border-radius: 8px; }
+.pr-back-frame-inner { position: absolute; inset: 18px; border-radius: 6px; }
+.pr-back-diamond { position: absolute; width: 7px; height: 7px; opacity: 0.7; transform: translate(-50%,-50%) rotate(45deg); }
+.pr-back-motif { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.pr-shade { position: absolute; inset: 0; transition: background-color 500ms cubic-bezier(0.22,1,0.36,1); }
+.pr-fan-stage { position: relative; }
+.pr-fan-card { position: absolute; transform-origin: 100% 100%; transition: transform 620ms cubic-bezier(0.22,1,0.36,1); }
+.pr-fan-card.top { cursor: grab; touch-action: pan-y; }
+.pr-fly { position: absolute; transform-origin: 100% 100%; z-index: 30; pointer-events: none; }
+@media (prefers-color-scheme: dark) {
+  .pr-cardface.warn { background: #2b1715; }
+  .pr-tag.mind { background: rgba(201,169,106,0.15); color: #C9A96A; }
+  .pr-tag.disc { background: rgba(76,192,132,0.15); color: #4cc084; }
+  .pr-tag.stock { background: rgba(126,166,232,0.15); color: #7ea6e8; }
+  .pr-tag.warn { background: rgba(255,138,128,0.15); color: #ff8a80; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-flip-inner, .pr-fan-card, .pr-shade { transition: none; animation: none; }
+}
+
+.pr-ring-stage { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.pr-fan-stage { user-select: none; -webkit-user-select: none; }
+.pr-face > .pr-cardface, .pr-fan-card > .pr-cardface, .pr-fly > .pr-cardface { height: 100%; }
   /* ================= 收益日历 ================= */
   .btn-ghost:disabled { color: var(--dim); cursor: default; }
   .pnl-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 12px; }
@@ -208,9 +249,6 @@
   }
   @media (max-width: 1023px) {
     .charts-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 767px) {
-    #principlesView .card { padding: 16px; }
   }
 </style>
 <style>
@@ -421,19 +459,13 @@
   </section>
 
   <section id="principlesView" class="hidden">
-    <div class="card">
-      <ol class="principles">
-        <li><div class="p-body"><div class="p-head"><span class="p-key">不要总以为股市即将崩盘就被吓得匆匆卖出</span><span class="p-tag mind">心态</span></div><span class="p-sub">天不会塌的，除非公司基本面恶化，否则坚决不要因恐慌害怕而卖出手中好公司的股票。</span></div></li>
-        <li><div class="p-body"><div class="p-head"><span class="p-key">总会有事让你担心</span><span class="p-tag mind">心态</span></div><span class="p-sub">不要因为网络上那些危言耸听的分析和评论而焦虑不安，也不要理会最近新闻报道中的悲观预测言论。</span></div></li>
-        <li><div class="p-body"><div class="p-head"><span class="p-key">真正的高手不会追逐短期快钱</span><span class="p-tag mind">心态</span></div><span class="p-sub">而是守得住寂寞，赚时间的钱。</span></div></li>
-        <li><div class="p-body"><div class="p-head"><span class="p-key">一定要培养对事情悬而未决的耐受力</span><span class="p-tag mind">心态</span></div><span class="p-sub">避免因急于求成的心态而造成焦虑和烦恼，要允许事情处于灰色地带，接受事情的不可控因素。</span></div></li>
-        <li><div class="p-body"><div class="p-head"><span class="p-key">跟随趋势，低买高卖，控制风险</span><span class="p-tag disc">纪律</span></div><span class="p-sub">避免在市场过热或过冷时盲目操作。</span></div></li>
-        <li><div class="p-body"><div class="p-head"><span class="p-key">别贪快，别浮躁，别怕慢，慢就是快</span><span class="p-tag disc">纪律</span></div></div></li>
-        <li><div class="p-body"><div class="p-head"><span class="p-key">除非你真的了解自己在干什么，否则什么也别做</span><span class="p-tag disc">纪律</span></div><span class="p-sub">平常时间最好静坐，越少买卖越好，永远耐心等待投资机会的来临。</span></div></li>
-        <li><div class="p-body"><div class="p-head"><span class="p-key">投资最重要的是买好公司</span><span class="p-tag stock">选股</span></div><span class="p-sub">剩下的就交给时间，价值投资不是天天盯盘，而是用心选对公司。</span></div></li>
-        <li><div class="p-body"><div class="p-head"><span class="p-key">广泛的恐惧是投资者的朋友</span><span class="p-tag stock">选股</span></div><span class="p-sub">因为它提供了廉价的购买。</span></div></li>
-        <li class="warn"><div class="p-body"><div class="p-head"><span class="p-key">散户痛点：</span><span class="p-tag warn">警示</span></div><span class="p-sub">持股数量过多，不会空仓，弱势急于补仓，钱少票多，侥幸心理，死扛到底。</span></div></li>
-      </ol>
+    <div class="sub-tabs pr-mode-tabs" role="tablist" aria-label="原则页模式">
+      <button class="tab-btn active" type="button" id="prTabDraw" role="tab" aria-selected="true">抽卡</button>
+      <button class="tab-btn" type="button" id="prTabList" role="tab" aria-selected="false">列表</button>
+    </div>
+    <div class="pr-stage-wrap">
+      <div class="pr-stage pr-ring-stage" id="prRingStage"><div class="pr-ring" id="prRing"></div></div>
+      <div class="pr-stage pr-fan-stage hidden" id="prFanStage"></div>
     </div>
   </section>
 
@@ -1666,7 +1698,7 @@ function renderTrend(entries) {
 /* ================= 页面切换（Dock） ================= */
 var DOCK_VIEWS = {
   board: { title: '投资看板', sub: '使用方法：这个表格能帮助你清晰地掌握每只股票在你的投资组合中的权重，以及随时了解每只股票的仓位变化。' },
-  principles: { title: '投资原则', sub: '共 10 条 · 每次操作前先过一遍' },
+  principles: { title: '投资原则', sub: '十条投资原则，抽卡或左滑逐张翻看，每次操作前先对照一遍。' },
   opportunities: { title: '投资机会', sub: '巴菲特、木头姐、佩洛西、段永平的公开持仓快照 · 截至日期见各卡片' },
   daily: { title: '今日消息', sub: '11 只关注标的的每日消息汇总存档 · 最新一天默认展开，点击日期切换' }
 };
@@ -1687,6 +1719,7 @@ function showView(name) {
     b.el.classList.toggle('active', active);
     b.el.setAttribute('aria-current', active ? 'page' : 'false');
   });
+  if (name === 'principles' && typeof prOnViewShow === 'function') prOnViewShow();
 }
 $('tabHold').addEventListener('click', function () { setListTab('hold'); });
 $('tabWatch').addEventListener('click', function () { setListTab('watch'); });
@@ -2063,6 +2096,471 @@ function maskTryUnlock() {
     else setMasked(true);
   });
 })();
+
+/* ================= 投资原则：抽卡圆周轮播 / 列表扇形牌叠（对齐 Muse 版 chi-cang-kan-ban-2） ================= */
+var PRINCIPLES = [
+  { n: 1, key: '不要总以为股市即将崩盘就被吓得匆匆卖出', sub: '天不会塌的，除非公司基本面恶化，否则坚决不要因恐慌害怕而卖出手中好公司的股票。', cat: '心态', tag: 'mind', warn: false, art: '<path d="M28 22 L28 20 A8 8 0 0 1 42 14 A10 10 0 0 1 60 12 A8 8 0 0 1 72 20 L72 22 Z"/><path d="M34 28 L31 35"/><path d="M56 28 L53 35"/><path d="M68 28 L65 35"/><path d="M24 52 A24 15 0 0 1 72 52 A6 4 0 0 1 60 52 A6 4 0 0 1 48 52 A6 4 0 0 1 36 52 A6 4 0 0 1 24 52"/><path d="M48 31 V62 A5 5 0 0 1 38 62"/>' },
+  { n: 2, key: '总会有事让你担心', sub: '不要因为网络上那些危言耸听的分析和评论而焦虑不安，也不要理会最近新闻报道中的悲观预测言论。', cat: '心态', tag: 'mind', warn: false, art: '<path d="M14 30 L44 18 V48 L14 40 Z"/><rect x="20" y="41" width="6" height="11" rx="2.5"/><path d="M52 27 A9 9 0 0 1 52 39"/><path d="M59 23 A14 14 0 0 1 59 43"/><path d="M16 58 L80 10"/>' },
+  { n: 3, key: '真正的高手不会追逐短期快钱', sub: '而是守得住寂寞，赚时间的钱。', cat: '心态', tag: 'mind', warn: false, art: '<path d="M32 10 H64"/><path d="M32 62 H64"/><path d="M38 10 C40 24 44 29 48 36 C44 43 40 48 38 62"/><path d="M58 10 C56 24 52 29 48 36 C52 43 56 48 58 62"/><circle cx="48" cy="29" r="1.4" fill="currentColor" stroke="none"/><path d="M48 61 V55"/><path d="M48 55 C45 55 43 52.5 43 48.5 C47 48.5 48 51 48 55 Z"/><path d="M48 55 C51 55 53 52.5 53 48.5 C49 48.5 48 51 48 55 Z"/>' },
+  { n: 4, key: '一定要培养对事情悬而未决的耐受力', sub: '避免因急于求成的心态而造成焦虑和烦恼，要允许事情处于灰色地带，接受事情的不可控因素。', cat: '心态', tag: 'mind', warn: false, art: '<path d="M40 21 A8.5 8.5 0 1 1 52.5 27.8 C50 29.3 48 31 48 34.5"/><circle cx="48" cy="43" r="1.7" fill="currentColor" stroke="none"/><path d="M10 30 Q15 26.5 20 30 T30 30"/><path d="M66 30 Q71 26.5 76 30 T86 30"/><path d="M14 54 Q20 50 26 54 T38 54 T50 54 T62 54 T74 54 T86 54"/><path d="M22 63 Q28 59 34 63 T46 63 T58 63 T70 63"/>' },
+  { n: 5, key: '跟随趋势，低买高卖，控制风险', sub: '避免在市场过热或过冷时盲目操作。', cat: '纪律', tag: 'disc', warn: false, art: '<path d="M14 64 H84" stroke-width="1.25" stroke-dasharray="3 4" opacity="0.45"/><path d="M14 48 L30 58 L45 41 L57 47 L82 16"/><circle cx="30" cy="58" r="3.5" fill="currentColor" stroke="none"/><circle cx="82" cy="16" r="3.5" fill="currentColor" stroke="none"/>' },
+  { n: 6, key: '别贪快，别浮躁，别怕慢，慢就是快', sub: '', cat: '纪律', tag: 'disc', warn: false, art: '<path d="M22 50 A24 15 0 0 1 70 50 Z"/><path d="M31 50 A15 9.5 0 0 1 61 50"/><path d="M68 45 L71 43"/><circle cx="76" cy="42" r="6.5"/><circle cx="78" cy="40" r="1.2" fill="currentColor" stroke="none"/><path d="M30 50 L27 59 H21"/><path d="M61 50 L65 59 H71"/><path d="M22 46 L15 43"/>' },
+  { n: 7, key: '除非你真的了解自己在干什么，否则什么也别做', sub: '平常时间最好静坐，越少买卖越好，永远耐心等待投资机会的来临。', cat: '纪律', tag: 'disc', warn: false, art: '<circle cx="48" cy="16" r="6"/><path d="M48 22 V46"/><path d="M48 29 C41 32 35 40 31 52"/><path d="M48 29 C55 32 61 40 65 52"/><circle cx="31" cy="52" r="1.6" fill="currentColor" stroke="none"/><circle cx="65" cy="52" r="1.6" fill="currentColor" stroke="none"/><path d="M31 52 C37 61 43 62 48 59 C53 62 59 61 65 52"/><path d="M18 66 H78"/>' },
+  { n: 8, key: '投资最重要的是买好公司', sub: '剩下的就交给时间，价值投资不是天天盯盘，而是用心选对公司。', cat: '选股', tag: 'stock', warn: false, art: '<path d="M48 2.5 L49.8 8.2 L55.5 10 L49.8 11.8 L48 17.5 L46.2 11.8 L40.5 10 L46.2 8.2 Z"/><path d="M34 66 V20 H62 V66"/><path d="M25 66 H71"/><rect x="40" y="27" width="5" height="6"/><rect x="51" y="27" width="5" height="6"/><rect x="40" y="38" width="5" height="6"/><rect x="51" y="38" width="5" height="6"/><path d="M45 66 V53 H51 V66"/>' },
+  { n: 9, key: '广泛的恐惧是投资者的朋友', sub: '因为它提供了廉价的购买。', cat: '选股', tag: 'stock', warn: false, art: '<path d="M34 10 H62 V36 L48 62 L34 36 Z"/><circle cx="48" cy="18" r="3"/><path d="M48 27 V41"/><path d="M41.5 34.5 L48 41 L54.5 34.5"/><path d="M57 47 C60 44.5 63 43.5 65.5 44.5"/><circle cx="75" cy="50" r="9.5"/><circle cx="75" cy="50" r="5"/>' },
+  { n: 10, key: '散户痛点：', sub: '持股数量过多，不会空仓，弱势急于补仓，钱少票多，侥幸心理，死扛到底。', cat: '警示', tag: 'warn', warn: true, art: '<circle cx="22" cy="13" r="4"/><circle cx="36" cy="6" r="4"/><circle cx="60" cy="6" r="4"/><circle cx="74" cy="13" r="4"/><circle cx="48" cy="11" r="4"/><circle cx="48" cy="24" r="6"/><path d="M48 30 V47"/><path d="M48 34 C41 30 35 25 30 19"/><path d="M48 34 C55 30 61 25 66 19"/><path d="M48 47 L40 62 H33"/><path d="M48 47 L57 61 H64"/>' }
+];
+var PR_COUNT = 10;
+var RING_STEP = 36, RING_DEG_PER_PX = 0.18;
+var COMPACT_SHADE = [0, 0.07, 0.14, 0.2, 0.26, 0.26];
+var COMPACT_SCALE = [1, 0.94, 0.88, 0.84, 0.82, 0.82];
+var FAN_ANGLES = [0, 10.7, 16.1, 18.6, 20.4, 22, 22, 22, 22, 22];
+var FAN_COS = 0.9272, FAN_SIN = 0.3746;
+var FAN_EASE = 'cubic-bezier(0.22,1,0.36,1)';
+var FAN_SHADOW = '0 16px 32px rgba(74,56,12,0.16), 0 3px 8px rgba(74,56,12,0.10)';
+var prReduced = false;
+try { prReduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { prReduced = false; }
+var prRafFn = (typeof window !== 'undefined' && window.requestAnimationFrame)
+  ? function (cb) { return window.requestAnimationFrame(cb); }
+  : function (cb) { return setTimeout(function () { cb(Date.now()); }, 16); };
+var prInit = false, prMode = 'draw';
+var prOrder = [], prRotation = 0, prCurrent = 0, prFlipped = null;
+var prGeo = { w: 320, h: 408, r: 656, compact: false };
+var prBuiltCompact = null, prCardEls = [];
+var prAnimId = 0, prDrag = null, prSuppressClick = false;
+var prFanOrder = [], prFanGeo = { w: 320, h: 408, left: 0, top: 0, height: 545, compact: false };
+var prFanEls = [], prFanBuilt = false, prFly = null, prFanDrag = null;
+
+function prShuffle(n) {
+  var a = [], i, j, t;
+  for (i = 0; i < n; i++) a.push(i);
+  for (i = n - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function prPosOfRotation(rot) { return ((-Math.round(rot / RING_STEP)) % PR_COUNT + PR_COUNT) % PR_COUNT; }
+function prOffsetOfPos(pos) {
+  var o = ((pos - prCurrent) % PR_COUNT + PR_COUNT) % PR_COUNT;
+  if (o > 5) o -= PR_COUNT;
+  return o;
+}
+function prGoldBackHTML(bright, shade, blur) {
+  var frame = bright ? '#B98A24' : '#8a6414';
+  var motif = bright ? '#A87F1F' : '#7A5410';
+  var bg = bright ? '#EBC65C' : '#D9A93F';
+  var bgImg = bright
+    ? 'linear-gradient(150deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 42%), repeating-conic-gradient(from -90deg at 50% 50%, rgba(146,104,20,0.10) 0deg 5deg, rgba(255,250,220,0.14) 5deg 10deg), radial-gradient(135% 105% at 50% 16%, #FFF8DC 0%, #F9E7AC 32%, #F0D073 58%, #DFAF45 82%, #C79A2E 100%)'
+    : 'linear-gradient(150deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 42%), repeating-conic-gradient(from -90deg at 50% 50%, rgba(133,94,18,0.13) 0deg 5deg, rgba(255,248,214,0.13) 5deg 10deg), radial-gradient(135% 105% at 50% 16%, #FAEEC4 0%, #F1D689 32%, #E0B04C 58%, #C08F2E 82%, #96690F 100%)';
+  var shadow = bright
+    ? 'inset 0 0 0 1px rgba(255,246,200,0.6), inset 0 0 46px rgba(140,100,20,0.22)'
+    : 'inset 0 0 0 1px rgba(255,240,190,0.5), inset 0 0 46px rgba(110,74,8,0.35)';
+  var fo = bright ? 'rgba(146,104,20,0.45)' : 'rgba(122,84,16,0.55)';
+  var fi = bright ? 'rgba(146,104,20,0.28)' : 'rgba(122,84,16,0.35)';
+  var h = '<div class="pr-gold" style="border:1px solid ' + frame + ';background-color:' + bg + ';background-image:' + bgImg + ';box-shadow:' + shadow + ';">'
+    + '<div class="pr-back-frame-outer" style="border:1px solid ' + fo + ';"></div>'
+    + '<div class="pr-back-frame-inner" style="border:1px solid ' + fi + ';"></div>'
+    + '<div class="pr-back-diamond" style="top:10px;left:10px;background-color:' + frame + ';"></div>'
+    + '<div class="pr-back-diamond" style="top:10px;right:10px;background-color:' + frame + ';"></div>'
+    + '<div class="pr-back-diamond" style="bottom:10px;left:10px;background-color:' + frame + ';"></div>'
+    + '<div class="pr-back-diamond" style="bottom:10px;right:10px;background-color:' + frame + ';"></div>'
+    + '<div class="pr-back-motif"><svg width="56" height="56" viewBox="0 0 56 56" fill="none"><rect x="15" y="15" width="26" height="26" rx="2" transform="rotate(45 28 28)" stroke="' + motif + '" stroke-width="1.5" opacity="0.85"/><rect x="20.5" y="20.5" width="15" height="15" rx="1" transform="rotate(45 28 28)" stroke="' + motif + '" stroke-width="1" opacity="0.55"/><circle cx="28" cy="28" r="1.8" fill="' + motif + '" opacity="0.85"/></svg></div>'
+    + '<div class="pr-shade" style="background-color:rgba(26,16,2,' + shade + ');' + (blur ? 'backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);' : '') + '"></div>'
+    + '</div>';
+  return h;
+}
+function prCardFrontHTML(p, compact) {
+  var num = ('0' + p.n).slice(-2);
+  var illus = '<svg class="pr-illus" viewBox="0 0 96 72" width="' + (compact ? 48 : 128) + '" height="' + (compact ? 36 : 96) + '" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="color:' + (p.warn ? 'var(--down)' : 'var(--text)') + ';">' + p.art + '</svg>';
+  var h = '<div class="pr-cardface' + (p.warn ? ' warn' : '') + (compact ? ' compact' : '') + '">'
+    + '<div class="pr-num-block"><div class="pr-num-wrap"><span class="pr-num">' + num + '</span><span class="pr-tag ' + p.tag + '">' + p.cat + '</span></div></div>'
+    + '<div class="pr-text-block">' + illus + '<p class="pr-key">' + p.key + '</p>' + (p.sub ? '<p class="pr-sub">' + p.sub + '</p>' : '') + '</div>'
+    + '</div>';
+  return h;
+}
+
+/* ---------- 抽卡：圆周 3D 轮播 ---------- */
+function prMeasureRing() {
+  var stage = $('prRingStage');
+  var s = stage ? stage.clientWidth : 0;
+  if (!s) s = 360;
+  var compact = s < 560, w, h, r;
+  if (!compact) {
+    w = Math.min(320, Math.max(230, s * 0.68)); h = 408; r = Math.min(2.05 * w, 1.15 * s);
+  } else {
+    w = Math.round(Math.min(Math.max(s * 0.39, 108), 150, (s - 8) / 2.49));
+    h = Math.max(232, Math.round((w * 408) / 320)); r = Math.round(w * 1.55);
+  }
+  prGeo = { w: w, h: h, r: r, compact: compact };
+  if (stage) stage.style.height = (h + 30) + 'px';
+  return prGeo;
+}
+function prApplyRotation() {
+  var ring = $('prRing');
+  if (ring) ring.style.transform = 'translateZ(' + (-prGeo.r) + 'px) rotateY(' + prRotation + 'deg)';
+}
+function prBuildCarousel() {
+  var ring = $('prRing');
+  if (!ring) return;
+  ring.innerHTML = '';
+  prCardEls = [];
+  var bright = prGeo.compact;
+  for (var pos = 0; pos < PR_COUNT; pos++) {
+    (function (pos) {
+      var idx = prOrder[pos];
+      var p = PRINCIPLES[idx];
+      var card = document.createElement('div');
+      card.className = 'pr-card3d';
+      card.style.width = prGeo.w + 'px';
+      card.style.height = prGeo.h + 'px';
+      card.style.marginLeft = (-prGeo.w / 2) + 'px';
+      card.style.marginTop = (-prGeo.h / 2) + 'px';
+      card.setAttribute('data-idx', String(idx));
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', '原则 ' + ('0' + p.n).slice(-2) + '：' + p.key);
+      var inner = document.createElement('div');
+      inner.className = 'pr-flip-inner';
+      var front = document.createElement('div');
+      front.className = 'pr-face';
+      front.innerHTML = prCardFrontHTML(p, bright);
+      var back = document.createElement('div');
+      back.className = 'pr-face pr-front-face';
+      back.innerHTML = prGoldBackHTML(bright, 0, false);
+      inner.appendChild(front);
+      inner.appendChild(back);
+      var plate = document.createElement('div');
+      plate.className = 'pr-backplate';
+      plate.innerHTML = prGoldBackHTML(bright, 0, false);
+      card.appendChild(inner);
+      card.appendChild(plate);
+      card.addEventListener('click', function () { prOnCardClick(idx); });
+      ring.appendChild(card);
+      prCardEls.push({ el: card, flip: inner, shade: plate.querySelector('.pr-shade') });
+    })(pos);
+  }
+  prBuiltCompact = prGeo.compact;
+  prUpdateCarousel();
+}
+function prUpdateCarousel() {
+  for (var pos = 0; pos < prCardEls.length; pos++) {
+    var rec = prCardEls[pos];
+    var idx = prOrder[pos];
+    var rel = prOffsetOfPos(pos);
+    var depth = Math.abs(rel);
+    var scale = prGeo.compact ? COMPACT_SCALE[Math.min(depth, 5)] : 1;
+    var shade = prGeo.compact ? COMPACT_SHADE[Math.min(depth, 5)] : 0;
+    var blur = prGeo.compact && depth >= 2;
+    rec.el.style.transform = 'rotateY(' + (pos * RING_STEP) + 'deg) translateZ(' + prGeo.r + 'px) scale(' + scale + ')';
+    rec.el.style.transition = prGeo.compact ? 'transform 500ms cubic-bezier(0.22,1,0.36,1)' : '';
+    rec.el.style.zIndex = String(20 - depth);
+    var flipped = (rel === 0 && prFlipped === idx);
+    if (flipped) rec.flip.classList.add('is-flipped'); else rec.flip.classList.remove('is-flipped');
+    if (rec.shade) {
+      rec.shade.style.backgroundColor = 'rgba(26,16,2,' + shade + ')';
+      rec.shade.style.backdropFilter = blur ? 'blur(1.5px)' : '';
+      rec.shade.style.webkitBackdropFilter = blur ? 'blur(1.5px)' : '';
+    }
+  }
+  prApplyRotation();
+}
+function prCancelAnim() {
+  if (prAnimId) { try { cancelAnimationFrame(prAnimId); } catch (e) { clearTimeout(prAnimId); } prAnimId = 0; }
+}
+function prAnimateTo(target) {
+  prCancelAnim();
+  var delta = target - prRotation;
+  if (prReduced || delta === 0) {
+    prRotation = target;
+    prCurrent = prPosOfRotation(target);
+    prUpdateCarousel();
+    return;
+  }
+  var duration = Math.min(900, Math.max(280, 280 + Math.abs(delta) * 2.4));
+  var from = prRotation, start = Date.now();
+  var step = function () {
+    var k = (Date.now() - start) / duration;
+    if (k >= 1) k = 1;
+    var e = 1 - Math.pow(1 - k, 3);
+    prRotation = from + delta * e;
+    prApplyRotation();
+    if (k < 1) { prAnimId = prRafFn(step); }
+    else {
+      prAnimId = 0;
+      prRotation = target;
+      prCurrent = prPosOfRotation(target);
+      prUpdateCarousel();
+    }
+  };
+  prAnimId = prRafFn(step);
+}
+function prRotateToPos(pos) {
+  var base = -pos * RING_STEP;
+  var target = base + 360 * Math.round((prRotation - base) / 360);
+  prAnimateTo(target);
+}
+function prOnCardClick(idx) {
+  if (prSuppressClick) { prSuppressClick = false; return; }
+  var pos = prOrder.indexOf(idx);
+  if (pos < 0) return;
+  if (prOffsetOfPos(pos) === 0) {
+    prFlipped = (prFlipped === idx) ? null : idx;
+    prUpdateCarousel();
+  } else {
+    prRotateToPos(pos);
+  }
+}
+function prRingPointerDown(e) {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  prCancelAnim();
+  prDrag = { startX: e.clientX, startRot: prRotation, moved: false, samples: [{ x: e.clientX, t: Date.now() }] };
+}
+function prRingPointerMove(e) {
+  if (!prDrag) return;
+  var dx = e.clientX - prDrag.startX;
+  if (Math.abs(dx) > 8) prDrag.moved = true;
+  prDrag.samples.push({ x: e.clientX, t: Date.now() });
+  if (prDrag.samples.length > 12) prDrag.samples.shift();
+  if (prDrag.moved) {
+    prRotation = prDrag.startRot + dx * RING_DEG_PER_PX;
+    prApplyRotation();
+  }
+}
+function prRingPointerUp() {
+  if (!prDrag) return;
+  var d = prDrag;
+  prDrag = null;
+  if (!d.moved) return;
+  prSuppressClick = true;
+  var v = 0;
+  if (d.samples.length >= 2) {
+    var now = d.samples[d.samples.length - 1].t, a = d.samples[0], b = d.samples[d.samples.length - 1];
+    for (var i = d.samples.length - 1; i >= 0; i--) {
+      if (now - d.samples[i].t <= 120) a = d.samples[i]; else break;
+    }
+    var dt = b.t - a.t;
+    if (dt > 0) v = (b.x - a.x) / dt;
+    if (v > 3) v = 3;
+    if (v < -3) v = -3;
+  }
+  var projected = prReduced ? prRotation : prRotation + v * RING_DEG_PER_PX * 190;
+  var target = Math.round(projected / RING_STEP) * RING_STEP;
+  var lo = prRotation - 4 * RING_STEP, hi = prRotation + 4 * RING_STEP;
+  if (target < lo) target = lo;
+  if (target > hi) target = hi;
+  prAnimateTo(target);
+  setTimeout(function () { prSuppressClick = false; }, 50);
+}
+
+/* ---------- 列表：左滑扇形牌叠 ---------- */
+function prFanSlotTransform(slot, w) {
+  var k = w / 320;
+  var angle = FAN_ANGLES[slot] || 0;
+  var tx = slot * 4 * k, ty = slot * 2 * k;
+  var scale = 1 - slot * 0.004;
+  return 'translate(' + tx.toFixed(1) + 'px, ' + ty.toFixed(1) + 'px) rotate(' + angle + 'deg) scale(' + scale.toFixed(3) + ')';
+}
+function prMeasureFan() {
+  var stage = $('prFanStage');
+  var s = stage ? stage.clientWidth : 0;
+  if (!s) s = 360;
+  var compact = s < 560, w, h;
+  if (!compact) { w = 320; h = 408; }
+  else {
+    w = Math.floor(Math.min(300, Math.max(150, (s - 20) / (1 + 1.275 * FAN_SIN + 0.1125))));
+    h = Math.max(232, Math.round(w * 1.275));
+  }
+  var leftExtent = w;
+  var rightExtent = h * FAN_SIN + 0.1125 * w + 16;
+  var shiftX = compact ? Math.round(s * 0.044) : 0;
+  var pivotX = Math.max(leftExtent + 2, (s - (leftExtent + rightExtent)) / 2 + leftExtent + shiftX);
+  var top = Math.round(w * FAN_SIN + h * FAN_COS + 12 - h);
+  var height = Math.round(w * FAN_SIN + h * FAN_COS + 12 + 0.06 * w + 16);
+  prFanGeo = { w: w, h: h, left: Math.round(pivotX - w), top: top, height: height, compact: compact };
+  if (stage) stage.style.height = height + 'px';
+  return prFanGeo;
+}
+function prBuildFan() {
+  var stage = $('prFanStage');
+  if (!stage) return;
+  stage.innerHTML = '';
+  prFanEls = [];
+  for (var i = 0; i < PR_COUNT; i++) {
+    (function (idx) {
+      var p = PRINCIPLES[idx];
+      var card = document.createElement('div');
+      card.className = 'pr-fan-card';
+      card.setAttribute('data-idx', String(idx));
+      card.setAttribute('aria-label', '原则 ' + ('0' + p.n).slice(-2) + '：' + p.key);
+      card.innerHTML = prCardFrontHTML(p, prFanGeo.compact);
+      card.addEventListener('pointerdown', function (e) { prFanPointerDown(e, idx, card); });
+      card.addEventListener('pointermove', function (e) { prFanPointerMove(e, idx, card); });
+      card.addEventListener('pointerup', function (e) { prFanPointerUp(e, idx, card); });
+      card.addEventListener('pointercancel', function (e) { prFanPointerUp(e, idx, card); });
+      stage.appendChild(card);
+      prFanEls[idx] = card;
+    })(i);
+  }
+  prFanBuilt = true;
+}
+function prRenderFan() {
+  for (var slot = 0; slot < prFanOrder.length; slot++) {
+    var idx = prFanOrder[slot];
+    var el = prFanEls[idx];
+    if (!el) continue;
+    el.style.left = prFanGeo.left + 'px';
+    el.style.top = prFanGeo.top + 'px';
+    el.style.width = prFanGeo.w + 'px';
+    el.style.height = prFanGeo.h + 'px';
+    el.style.transform = prFanSlotTransform(slot, prFanGeo.w);
+    el.style.zIndex = String(20 - slot);
+    el.style.boxShadow = FAN_SHADOW;
+    el.style.pointerEvents = slot === 0 ? 'auto' : 'none';
+    el.style.visibility = (prFly && prFly.idx === idx) ? 'hidden' : 'visible';
+    if (slot === 0) { el.classList.add('top'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); }
+    else { el.classList.remove('top'); el.removeAttribute('role'); el.setAttribute('tabindex', '-1'); }
+  }
+}
+function prFanDragTransform(dx, dy) {
+  var rot = FAN_ANGLES[0] + dx * 0.085;
+  return 'translate(' + dx.toFixed(1) + 'px, ' + (dy * 0.6).toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg)';
+}
+function prFanPointerDown(e, idx, card) {
+  if (prFanOrder[0] !== idx || prFly) return;
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  try { card.setPointerCapture(e.pointerId); } catch (err) {}
+  card.style.transition = 'none';
+  prFanDrag = { idx: idx, el: card, startX: e.clientX, startY: e.clientY, moved: false };
+}
+function prFanPointerMove(e, idx, card) {
+  if (!prFanDrag || prFanDrag.idx !== idx) return;
+  var dx = e.clientX - prFanDrag.startX, dy = e.clientY - prFanDrag.startY;
+  if (Math.abs(dx) > 8 || Math.abs(dy) > 8) prFanDrag.moved = true;
+  if (prFanDrag.moved) card.style.transform = prFanDragTransform(dx, dy);
+}
+function prFanPointerUp(e, idx, card) {
+  if (!prFanDrag || prFanDrag.idx !== idx) return;
+  var d = prFanDrag;
+  prFanDrag = null;
+  if (!d.moved) { card.style.transition = ''; return; }
+  var dx = e.clientX - d.startX, dy = e.clientY - d.startY;
+  var threshold = Math.max(56, prFanGeo.w * 0.22);
+  if (dx <= -threshold) {
+    prSendTopToBack(prFanDragTransform(dx, dy));
+  } else {
+    card.style.transition = '';
+    card.style.transform = prFanSlotTransform(0, prFanGeo.w);
+  }
+}
+function prSendTopToBack(from) {
+  if (prFly || prFanOrder.length < 2) return;
+  var idx = prFanOrder[0];
+  if (prReduced) {
+    prFanOrder = prFanOrder.slice(1).concat([idx]);
+    prRenderFan();
+    return;
+  }
+  prFly = { idx: idx };
+  prFanOrder = prFanOrder.slice(1);
+  prRenderFan();
+  var stage = $('prFanStage');
+  var p = PRINCIPLES[idx];
+  var fly = document.createElement('div');
+  fly.className = 'pr-fly';
+  fly.style.left = prFanGeo.left + 'px';
+  fly.style.top = prFanGeo.top + 'px';
+  fly.style.width = prFanGeo.w + 'px';
+  fly.style.height = prFanGeo.h + 'px';
+  fly.style.boxShadow = FAN_SHADOW;
+  fly.style.transform = from;
+  fly.style.transition = 'none';
+  fly.innerHTML = prCardFrontHTML(p, prFanGeo.compact);
+  stage.appendChild(fly);
+  prFly.el = fly;
+  var exit = 'translate(' + (-(prFanGeo.left + prFanGeo.w + 140)) + 'px, ' + Math.round(prFanGeo.h * 0.36) + 'px) rotate(-48deg)';
+  prRafFn(function () {
+    prRafFn(function () {
+      if (!prFly || !prFly.el) return;
+      prFly.el.style.transition = 'transform 620ms ' + FAN_EASE;
+      prFly.el.style.transform = exit;
+    });
+  });
+  prFly.timer = setTimeout(function () {
+    var done = prFly ? prFly.idx : idx;
+    if (prFly && prFly.el && prFly.el.parentNode) prFly.el.parentNode.removeChild(prFly.el);
+    prFly = null;
+    prFanOrder = prFanOrder.concat([done]);
+    prRenderFan();
+  }, 680);
+}
+
+/* ---------- 模式切换 / 入口 ---------- */
+function prSetMode(mode) {
+  prMode = mode;
+  var td = $('prTabDraw'), tl = $('prTabList');
+  if (td) { td.classList.toggle('active', mode === 'draw'); td.setAttribute('aria-selected', mode === 'draw' ? 'true' : 'false'); }
+  if (tl) { tl.classList.toggle('active', mode === 'list'); tl.setAttribute('aria-selected', mode === 'list' ? 'true' : 'false'); }
+  var rs = $('prRingStage'), fs = $('prFanStage');
+  if (rs) rs.classList.toggle('hidden', mode !== 'draw');
+  if (fs) fs.classList.toggle('hidden', mode !== 'list');
+  if (mode === 'draw') {
+    if (prFly) { clearTimeout(prFly.timer); if (prFly.el && prFly.el.parentNode) prFly.el.parentNode.removeChild(prFly.el); prFanOrder = prFanOrder.concat([prFly.idx]); prFly = null; }
+    prOrder = prShuffle(PR_COUNT);
+    prRotation = 0; prCurrent = 0; prFlipped = null;
+    prMeasureRing();
+    prBuildCarousel();
+  } else {
+    if (prFanOrder.length !== PR_COUNT) {
+      prFanOrder = [];
+      for (var i = 0; i < PR_COUNT; i++) prFanOrder.push(i);
+    }
+    if (prFly) { clearTimeout(prFly.timer); if (prFly.el && prFly.el.parentNode) prFly.el.parentNode.removeChild(prFly.el); prFly = null; }
+    prMeasureFan();
+    if (!prFanBuilt) prBuildFan();
+    prRenderFan();
+  }
+}
+function prOnViewShow() {
+  if (!prInit) {
+    prInit = true;
+    var td = $('prTabDraw'), tl = $('prTabList');
+    if (td) td.addEventListener('click', function () { prSetMode('draw'); });
+    if (tl) tl.addEventListener('click', function () { prSetMode('list'); });
+    var rs = $('prRingStage');
+    if (rs) {
+      rs.addEventListener('pointerdown', prRingPointerDown);
+      rs.addEventListener('pointermove', prRingPointerMove);
+      window.addEventListener('pointerup', prRingPointerUp);
+      window.addEventListener('pointercancel', prRingPointerUp);
+      rs.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var t = e.target && e.target.closest ? e.target.closest('.pr-card3d') : null;
+        if (!t) return;
+        e.preventDefault();
+        prOnCardClick(parseInt(t.getAttribute('data-idx'), 10));
+      });
+    }
+    var fs = $('prFanStage');
+    if (fs) {
+      fs.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowLeft' && e.key !== 'Enter' && e.key !== ' ') return;
+        var t = e.target && e.target.closest ? e.target.closest('.pr-fan-card.top') : null;
+        if (!t) return;
+        e.preventDefault();
+        prSendTopToBack(prFanSlotTransform(0, prFanGeo.w));
+      });
+    }
+    window.addEventListener('resize', function () {
+      if ($('principlesView').classList.contains('hidden')) return;
+      if (prMode === 'draw') {
+        prMeasureRing();
+        if (prGeo.compact !== prBuiltCompact) prBuildCarousel(); else prUpdateCarousel();
+      } else {
+        prMeasureFan();
+        prRenderFan();
+      }
+    });
+  }
+  prSetMode(prMode);
+}
 
 /* ================= 启动 ================= */
 bindChartTip('trendChart', 'trendCard', 'trendTip', function (r) {
