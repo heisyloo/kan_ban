@@ -958,6 +958,15 @@ function fmtPnlAmt(n) {
   if (a >= 1000) return (n >= 0 ? '+' : '-') + (a / 1000).toFixed(2) + 'k';
   return fmtSigned(n);
 }
+/* 日历格子专用：与 fmtPnlAmt 相同，但不足 1 千也不带 $（如 +123.45）；
+   仅月视图每日格子与年视图每月格子使用；当月/当年收益合计与统计图悬停提示仍用 fmtPnlAmt（带 $）。 */
+function fmtPnlCellAmt(n) {
+  if (masked) return '****';
+  var a = Math.abs(n);
+  if (a >= 10000) return (n >= 0 ? '+' : '-') + (a / 10000).toFixed(2) + 'w';
+  if (a >= 1000) return (n >= 0 ? '+' : '-') + (a / 1000).toFixed(2) + 'k';
+  return (n >= 0 ? '+' : '-') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
 var pnlView = 'month';
 var pnlCursor = (function () { var n = new Date(); return { y: n.getFullYear(), m: n.getMonth() + 1 }; })();
 var pnlPickerSig = '';
@@ -1090,7 +1099,7 @@ function renderPnlMonth(map) {
     var cls = 'pnl-day' + (pnlIsFuture(y, m, d) ? ' future' : '') + (pnlIsToday(y, m, d) ? ' today' : '');
     html += '<div class="' + cls + '"><div class="d">' + d + '</div>';
     if (e) {
-      html += '<div class="v ' + (e.pnl >= 0 ? 'up' : 'down') + '">' + fmtPnlAmt(e.pnl) + '</div>';
+      html += '<div class="v ' + (e.pnl >= 0 ? 'up' : 'down') + '">' + fmtPnlCellAmt(e.pnl) + '</div>';
       html += '<div class="p ' + (e.pnl >= 0 ? 'up' : 'down') + '">' + (e.pct >= 0 ? '+' : '') + e.pct.toFixed(2) + '%</div>';
     }
     html += '</div>';
@@ -1108,7 +1117,7 @@ function renderPnlYear(map) {
     var cls = 'pnl-day' + (future ? ' future' : '');
     html += '<div class="' + cls + '"><div class="d">' + m + '月</div>';
     if (mp) {
-      html += '<div class="v ' + (mp.pnl >= 0 ? 'up' : 'down') + '">' + fmtPnlAmt(mp.pnl) + '</div>';
+      html += '<div class="v ' + (mp.pnl >= 0 ? 'up' : 'down') + '">' + fmtPnlCellAmt(mp.pnl) + '</div>';
       html += '<div class="p ' + (mp.pnl >= 0 ? 'up' : 'down') + '">' + (mp.pct === null ? '—' : fmtPct(mp.pct)) + '</div>';
     }
     html += '</div>';
