@@ -47,6 +47,9 @@
   .hero-label { display: flex; align-items: center; gap: 8px; color: var(--dim); font-size: 12px; line-height: 16px; }
   .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--up); flex: none; }
   .hero-value { display: flex; align-items: center; font-size: 44px; line-height: 44px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  @media (max-width: 640px) {
+    .hero-value { font-size: 32px; line-height: 32px; }
+  }
   .eye-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; margin-left: 10px; border: none; background: transparent; color: var(--dim); cursor: pointer; border-radius: 8px; flex: none; }
   .eye-btn:hover { background: var(--surface2); color: var(--text); }
   .eye-btn svg { width: 22px; height: 22px; }
