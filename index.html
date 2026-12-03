@@ -345,7 +345,7 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>代码</th><th class="num">现价 · 实时</th><th class="num">今日盈亏</th><th class="num">浮动盈亏</th><th class="num">持股 × 成本</th><th class="num">市值 · 占比</th></tr>
+            <tr><th>代码</th><th class="num">现价 · 成本</th><th class="num">今日盈亏</th><th class="num">浮动盈亏</th><th class="num">持股 × 成本</th><th class="num">市值 · 占比</th></tr>
           </thead>
           <tbody id="holdingsBody"></tbody>
         </table>
@@ -1382,7 +1382,7 @@ function render() {
       var color = DONUT_COLORS[r.sym] || '#7e939e';
       if (r.type === 'hold') {
         html += '<tr><td><div class="code-cell"><span class="rank-dot" style="background:' + color + ';color:' + dotText(color) + '">' + (i + 1) + '</span><span><b>' + r.sym + '</b><div class="sub">' + (NAMES[r.sym] || r.sym) + '</div></span></div></td>'
-          + '<td class="num">' + (r.price === null ? '—' : fMoney(r.price)) + '<div class="sub ' + (r.change === null ? '' : (r.change >= 0 ? 'up' : 'down')) + '">' + (r.change === null ? '—' : fmtPct(r.change)) + '</div></td>'
+          + '<td class="num">' + (r.price === null ? '—' : fMoney(r.price)) + '<div class="sub">' + fAmt(r.cost) + '</div></td>'
           + '<td class="num ' + (r.dayPnl === null ? '' : (r.dayPnl >= 0 ? 'up' : 'down')) + '">' + (r.dayPnl === null ? '—' : fSignedAmt(r.dayPnl) + '<div class="sub">(' + fmtPct(r.dayPnlPct) + ')</div>') + '</td>'
           + '<td class="num ' + (r.pnl >= 0 ? 'up' : 'down') + '">' + fSignedAmt(r.pnl) + '<div class="sub">(' + fmtPct(r.pnl / r.principal) + ')</div></td>'
           + '<td class="num">' + fmtNum(r.shares) + ' × ' + fAmt(r.cost) + '<div class="sub">本金 ' + fAmt(r.principal) + '</div></td>'
@@ -1400,7 +1400,7 @@ function render() {
     var base = items.length;
     c.watchRows.forEach(function (w, i) {
       html += '<tr class="watch"><td><div class="code-cell"><span class="rank-dot" style="background:#9ca3af">' + (base + 1 + i) + '</span><span><b>' + w.sym + '</b><div class="sub">' + (NAMES[w.sym] || w.sym) + '</div></span></div></td>'
-        + '<td class="num"><span class="watch-price">' + (w.price === null ? '—' : fMoney(w.price)) + '</span><div class="sub">' + (w.change === null ? '—' : fmtPct(w.change)) + '</div></td>'
+        + '<td class="num"><span class="watch-price">' + (w.price === null ? '—' : fMoney(w.price)) + '</span><div class="sub">' + fAmt(w.costLine) + '</div></td>'
         + '<td class="num" style="color:#6b7280">' + fSignedAmt(0) + '<div class="sub">(—)</div></td>'
         + '<td class="num" style="color:#6b7280">' + fSignedAmt(0) + '<div class="sub">(—)</div></td>'
         + '<td class="num">0 × ' + fAmt(w.costLine) + '<div class="sub">本金 ' + fAmt(0) + '</div></td>'
