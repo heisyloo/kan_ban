@@ -2367,7 +2367,10 @@ function prMeasureFan() {
   if (!compact) { w = 320; h = 408; }
   else {
     w = Math.floor(Math.min(300, Math.max(150, (s - 20) / (1 + 1.275 * FAN_SIN + 0.1125))));
-    h = Math.max(232, Math.round(w * 1.275));
+    /* 移动端卡高自适应撑满屏幕：按视口高反推牌高（上限宽×2、下限宽×1.275），舞台随之撑满 */
+    var availH = (typeof window !== 'undefined' && window.innerHeight ? window.innerHeight : 844) - 350;
+    var hFromH = Math.round((availH - w * FAN_SIN - 12 - 0.06 * w - 16) / FAN_COS);
+    h = Math.max(232, Math.max(Math.round(w * 1.275), Math.min(hFromH, Math.round(w * 2))));
   }
   var leftExtent = w;
   var rightExtent = h * FAN_SIN + 0.1125 * w + 16;
