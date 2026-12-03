@@ -2186,8 +2186,8 @@ function prMeasureRing() {
   if (!compact) {
     w = Math.min(320, Math.max(230, s * 0.68)); h = 408; r = Math.min(2.05 * w, 1.15 * s);
   } else {
-    w = Math.round(Math.min(Math.max(s * 0.46, 108), 175, (s - 8) / 2.08));
-    h = Math.max(232, Math.round((w * 408) / 320)); r = Math.round(w * 1.2); /* 移动端抽卡中央牌放大（390px 屏约 140→165px）：圆环收紧、相邻牌仍完整落在屏内 */
+    w = Math.round(Math.min(Math.max(s * 0.46, 108), 175, (s - 8) / 2.19));
+    h = Math.max(232, Math.round((w * 408) / 320)); r = Math.round(w * 1.55); /* 移动端抽卡中央牌放大到约 160px：半径恢复 1.55 倍，相邻牌有缝隙、远处牌自然出屏，边缘干净 */
   }
   prGeo = { w: w, h: h, r: r, compact: compact };
   if (stage) stage.style.height = (h + 30) + 'px';
