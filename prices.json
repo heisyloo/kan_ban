@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-03T21:32:34Z",
-  "updated_at_beijing": "2026-12-04 05:32",
+  "updated_at": "2026-12-03T23:29:09Z",
+  "updated_at_beijing": "2026-12-04 07:29",
   "source": "mixed",
   "prices": {
     "RKLB": {
       "price": 60.13,
       "prev_close": 58.56,
       "change_pct": 2.68,
-      "ext_change_pct": 3.08,
-      "source": "yahoo",
+      "ext_change_pct": -0.35,
+      "source": "sina",
       "ext_session": "post"
     },
     "TSLA": {
@@ -23,7 +23,7 @@
       "price": 841.39,
       "prev_close": 819.28,
       "change_pct": 2.7,
-      "ext_change_pct": 0.73,
+      "ext_change_pct": 0.42,
       "source": "sina",
       "ext_session": "post"
     },
@@ -63,7 +63,7 @@
       "price": 761.1,
       "prev_close": 719.51,
       "change_pct": 5.78,
-      "ext_change_pct": 1.07,
+      "ext_change_pct": 0.91,
       "source": "sina",
       "ext_session": "post"
     },
@@ -71,7 +71,7 @@
       "price": 490.43,
       "prev_close": 457.75,
       "change_pct": 7.14,
-      "ext_change_pct": 0.36,
+      "ext_change_pct": -0.26,
       "source": "sina",
       "ext_session": "post"
     },
@@ -87,7 +87,7 @@
       "price": 376.05,
       "prev_close": 370.61,
       "change_pct": 1.47,
-      "ext_change_pct": 0.52,
+      "ext_change_pct": 0.12,
       "source": "sina",
       "ext_session": "post"
     },
