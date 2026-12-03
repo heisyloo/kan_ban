@@ -2129,7 +2129,7 @@ var prGeo = { w: 320, h: 408, r: 656, compact: false };
 var prBuiltCompact = null, prCardEls = [];
 var prAnimId = 0, prDrag = null, prSuppressClick = false;
 var prFanOrder = [], prFanGeo = { w: 320, h: 408, left: 0, top: 0, height: 545, compact: false };
-var prFanEls = [], prFanBuilt = false, prFly = null, prFanDrag = null;
+var prFanEls = [], prFanBuilt = false, prFly = null, prFanDrag = null, prReturnQueue = [], prReturnTimers = [];
 
 function prShuffle(n) {
   var a = [], i, j, t;
@@ -2489,11 +2489,23 @@ function prSendTopToBack(from) {
     var done = prFly ? prFly.idx : idx;
     if (prFly && prFly.el && prFly.el.parentNode) prFly.el.parentNode.removeChild(prFly.el);
     prFly = null;
-    prFanOrder = prFanOrder.concat([done]);
-    prRenderFan();
-    var doneEl = prFanEls[done];
-    if (doneEl) doneEl.style.transition = ''; /* 拖拽开始时被设为 none，飞出后须恢复，否则这张牌之后补位不再有过渡动画、直接跳变 */
+    prReturnQueue.push(done); /* 飞出去的牌先在外面停留一拍再回到底部，不要刚飞出就立刻回来 */
+    var rt = setTimeout(function () {
+      var r = prReturnQueue.shift();
+      if (r === undefined) return;
+      prFanOrder = prFanOrder.concat([r]);
+      prRenderFan();
+      var doneEl = prFanEls[r];
+      if (doneEl) doneEl.style.transition = ''; /* 拖拽开始时被设为 none，回来后须恢复，否则这张牌之后补位不再有过渡动画、直接跳变 */
+    }, 1000);
+    prReturnTimers.push(rt);
   }, 680);
+}
+function prClearReturns() {
+  var i;
+  for (i = 0; i < prReturnTimers.length; i++) clearTimeout(prReturnTimers[i]);
+  prReturnTimers = [];
+  prReturnQueue = [];
 }
 
 /* ---------- 模式切换 / 入口 ---------- */
@@ -2506,12 +2518,14 @@ function prSetMode(mode) {
   if (rs) rs.classList.toggle('hidden', mode !== 'draw');
   if (fs) fs.classList.toggle('hidden', mode !== 'list');
   if (mode === 'draw') {
+    prClearReturns();
     if (prFly) { clearTimeout(prFly.timer); if (prFly.el && prFly.el.parentNode) prFly.el.parentNode.removeChild(prFly.el); prFanOrder = prFanOrder.concat([prFly.idx]); prFly = null; }
     prOrder = prShuffle(PR_COUNT);
     prRotation = 0; prCurrent = 0; prFlipped = null;
     prMeasureRing();
     prBuildCarousel();
   } else {
+    prClearReturns();
     if (prFanOrder.length !== PR_COUNT) {
       prFanOrder = [];
       for (var i = 0; i < PR_COUNT; i++) prFanOrder.push(i);
