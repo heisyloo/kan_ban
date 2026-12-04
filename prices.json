@@ -1,47 +1,47 @@
 {
-  "updated_at": "2026-12-04T20:08:18Z",
-  "updated_at_beijing": "2026-12-05 04:08",
+  "updated_at": "2026-12-04T21:06:53Z",
+  "updated_at_beijing": "2026-12-05 05:06",
   "source": "mixed",
   "prices": {
     "RKLB": {
-      "price": 56.54,
+      "price": 55.93,
       "prev_close": 60.13,
-      "change_pct": -5.97,
+      "change_pct": -6.98,
+      "ext_change_pct": -0.05,
       "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "ext_session": "post"
     },
     "TSLA": {
-      "price": 409.0,
+      "price": 410.65,
       "prev_close": 424.76,
-      "change_pct": -3.71,
-      "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "change_pct": -3.32,
+      "ext_change_pct": -3.25,
+      "source": "yahoo",
+      "ext_session": "post"
     },
     "GEV": {
-      "price": 788.13,
+      "price": 785.0,
       "prev_close": 841.39,
-      "change_pct": -6.33,
+      "change_pct": -6.7,
+      "ext_change_pct": -0.21,
       "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "ext_session": "post"
     },
     "GOOGL": {
-      "price": 283.64,
+      "price": 285.39,
       "prev_close": 291.71,
-      "change_pct": -2.76,
+      "change_pct": -2.17,
+      "ext_change_pct": -0.08,
       "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "ext_session": "post"
     },
     "SPCX": {
-      "price": 131.61,
+      "price": 132.01,
       "prev_close": 138.74,
-      "change_pct": -5.14,
-      "source": "yahoo",
-      "ext_session": null,
-      "ext_change_pct": null
+      "change_pct": -4.85,
+      "ext_change_pct": -0.28,
+      "source": "sina",
+      "ext_session": "post"
     },
     "BRK.B": {
       "price": 573.83,
@@ -52,60 +52,60 @@
       "ext_change_pct": null
     },
     "NVDA": {
-      "price": 137.94,
+      "price": 138.81,
       "prev_close": 150.57,
-      "change_pct": -8.39,
+      "change_pct": -7.81,
+      "ext_change_pct": -0.17,
       "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "ext_session": "post"
     },
     "MU": {
-      "price": 731.4,
+      "price": 727.08,
       "prev_close": 761.1,
-      "change_pct": -3.9,
-      "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "change_pct": -4.47,
+      "ext_change_pct": -4.7,
+      "source": "yahoo",
+      "ext_session": "post"
     },
     "AMD": {
-      "price": 450.25,
+      "price": 451.14,
       "prev_close": 490.43,
-      "change_pct": -8.19,
+      "change_pct": -8.01,
+      "ext_change_pct": -0.66,
       "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "ext_session": "post"
     },
     "LLY": {
-      "price": 1419.49,
+      "price": 1423.36,
       "prev_close": 1390.95,
-      "change_pct": 2.05,
+      "change_pct": 2.33,
+      "ext_change_pct": 0.04,
       "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "ext_session": "post"
     },
     "TSM": {
-      "price": 358.65,
+      "price": 358.47,
       "prev_close": 376.05,
-      "change_pct": -4.63,
+      "change_pct": -4.67,
+      "ext_change_pct": -0.15,
       "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "ext_session": "post"
     },
     "IBKR": {
-      "price": 74.77,
+      "price": 75.04,
       "prev_close": 77.15,
-      "change_pct": -2.38,
+      "change_pct": -2.11,
       "source": "tencent",
-      "ext_session": null,
+      "ext_session": "post",
       "ext_change_pct": null
     },
     "BE": {
-      "price": 213.54,
+      "price": 215.58,
       "prev_close": 227.18,
-      "change_pct": -6.0,
+      "change_pct": -5.11,
+      "ext_change_pct": -0.7,
       "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "ext_session": "post"
     },
     "HK700": {
       "price": 334.6,
@@ -205,6 +205,11 @@
         "d": "2026-12-03",
         "pnl": 707.83,
         "pct": 1.12
+      },
+      {
+        "d": "2026-12-04",
+        "pnl": -3405.84,
+        "pct": -5.31
       }
     ]
   }
