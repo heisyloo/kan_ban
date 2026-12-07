@@ -1,46 +1,46 @@
 {
-  "updated_at": "2026-12-07T20:40:46Z",
-  "updated_at_beijing": "2026-12-08 04:40",
+  "updated_at": "2026-12-07T21:42:25Z",
+  "updated_at_beijing": "2026-12-08 05:42",
   "source": "mixed",
   "prices": {
     "RKLB": {
-      "price": 54.67,
+      "price": 54.49,
       "prev_close": 55.93,
-      "change_pct": -1.26,
-      "source": "tencent",
-      "ext_session": null,
-      "ext_change_pct": null
+      "change_pct": -2.57,
+      "ext_change_pct": -0.24,
+      "source": "sina",
+      "ext_session": "post"
     },
     "TSLA": {
-      "price": 369.56,
+      "price": 368.12,
       "prev_close": 410.65,
-      "change_pct": -10.01,
+      "change_pct": -10.36,
+      "ext_change_pct": -0.32,
       "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "ext_session": "post"
     },
     "GEV": {
-      "price": 725.07,
+      "price": 731.42,
       "prev_close": 785.17,
-      "change_pct": -7.65,
+      "change_pct": -6.85,
+      "ext_change_pct": -0.34,
       "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "ext_session": "post"
     },
     "GOOGL": {
-      "price": 288.14,
+      "price": 287.75,
       "prev_close": 285.17,
-      "change_pct": 1.04,
+      "change_pct": 0.9,
+      "ext_change_pct": -0.05,
       "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "ext_session": "post"
     },
     "SPCX": {
-      "price": 128.93,
+      "price": 128.2,
       "prev_close": 132.01,
-      "change_pct": -3.08,
+      "change_pct": -3.81,
       "source": "tencent",
-      "ext_session": null,
+      "ext_session": "post",
       "ext_change_pct": null
     },
     "BRK.B": {
@@ -52,60 +52,60 @@
       "ext_change_pct": null
     },
     "NVDA": {
-      "price": 129.97,
+      "price": 130.87,
       "prev_close": 138.81,
-      "change_pct": -6.37,
-      "source": "yahoo",
-      "ext_session": null,
-      "ext_change_pct": null
+      "change_pct": -5.72,
+      "ext_change_pct": -0.78,
+      "source": "sina",
+      "ext_session": "post"
     },
     "MU": {
-      "price": 672.41,
+      "price": 678.12,
       "prev_close": 727.08,
-      "change_pct": -7.52,
+      "change_pct": -6.73,
+      "ext_change_pct": -0.76,
       "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "ext_session": "post"
     },
     "AMD": {
-      "price": 427.15,
+      "price": 428.69,
       "prev_close": 451.14,
-      "change_pct": -5.32,
+      "change_pct": -4.98,
+      "ext_change_pct": -0.45,
       "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "ext_session": "post"
     },
     "LLY": {
-      "price": 1422.03,
+      "price": 1428.54,
       "prev_close": 1424.07,
-      "change_pct": -0.14,
+      "change_pct": 0.31,
+      "ext_change_pct": -0.11,
       "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "ext_session": "post"
     },
     "TSM": {
-      "price": 340.35,
+      "price": 340.8,
       "prev_close": 358.41,
-      "change_pct": -5.04,
+      "change_pct": -4.91,
+      "ext_change_pct": 0.26,
       "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "ext_session": "post"
     },
     "IBKR": {
-      "price": 75.89,
+      "price": 75.76,
       "prev_close": 75.04,
-      "change_pct": 0.85,
+      "change_pct": 0.72,
       "source": "tencent",
-      "ext_session": null,
+      "ext_session": "post",
       "ext_change_pct": null
     },
     "BE": {
-      "price": 194.51,
+      "price": 195.27,
       "prev_close": 215.51,
-      "change_pct": -9.74,
+      "change_pct": -9.39,
+      "ext_change_pct": -0.57,
       "source": "sina",
-      "ext_session": null,
-      "ext_change_pct": null
+      "ext_session": "post"
     },
     "HK700": {
       "price": 339.2,
@@ -210,6 +210,11 @@
         "d": "2026-12-04",
         "pnl": -3405.84,
         "pct": -5.31
+      },
+      {
+        "d": "2026-12-07",
+        "pnl": -3182.78,
+        "pct": -5.25
       }
     ]
   }
