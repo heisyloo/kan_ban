@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-07T21:42:25Z",
-  "updated_at_beijing": "2026-12-08 05:42",
+  "updated_at": "2026-12-07T22:46:59Z",
+  "updated_at_beijing": "2026-12-08 06:46",
   "source": "mixed",
   "prices": {
     "RKLB": {
       "price": 54.49,
       "prev_close": 55.93,
       "change_pct": -2.57,
-      "ext_change_pct": -0.24,
+      "ext_change_pct": 0.75,
       "source": "sina",
       "ext_session": "post"
     },
@@ -15,7 +15,7 @@
       "price": 368.12,
       "prev_close": 410.65,
       "change_pct": -10.36,
-      "ext_change_pct": -0.32,
+      "ext_change_pct": -0.0,
       "source": "sina",
       "ext_session": "post"
     },
@@ -23,7 +23,7 @@
       "price": 731.42,
       "prev_close": 785.17,
       "change_pct": -6.85,
-      "ext_change_pct": -0.34,
+      "ext_change_pct": 0.11,
       "source": "sina",
       "ext_session": "post"
     },
@@ -31,7 +31,7 @@
       "price": 287.75,
       "prev_close": 285.17,
       "change_pct": 0.9,
-      "ext_change_pct": -0.05,
+      "ext_change_pct": 0.34,
       "source": "sina",
       "ext_session": "post"
     },
@@ -55,7 +55,7 @@
       "price": 130.87,
       "prev_close": 138.81,
       "change_pct": -5.72,
-      "ext_change_pct": -0.78,
+      "ext_change_pct": 0.26,
       "source": "sina",
       "ext_session": "post"
     },
@@ -63,7 +63,7 @@
       "price": 678.12,
       "prev_close": 727.08,
       "change_pct": -6.73,
-      "ext_change_pct": -0.76,
+      "ext_change_pct": -0.0,
       "source": "sina",
       "ext_session": "post"
     },
@@ -71,7 +71,7 @@
       "price": 428.69,
       "prev_close": 451.14,
       "change_pct": -4.98,
-      "ext_change_pct": -0.45,
+      "ext_change_pct": 0.49,
       "source": "sina",
       "ext_session": "post"
     },
@@ -79,7 +79,7 @@
       "price": 1428.54,
       "prev_close": 1424.07,
       "change_pct": 0.31,
-      "ext_change_pct": -0.11,
+      "ext_change_pct": 0.1,
       "source": "sina",
       "ext_session": "post"
     },
@@ -87,7 +87,7 @@
       "price": 340.8,
       "prev_close": 358.41,
       "change_pct": -4.91,
-      "ext_change_pct": 0.26,
+      "ext_change_pct": 0.82,
       "source": "sina",
       "ext_session": "post"
     },
@@ -103,7 +103,7 @@
       "price": 195.27,
       "prev_close": 215.51,
       "change_pct": -9.39,
-      "ext_change_pct": -0.57,
+      "ext_change_pct": 0.4,
       "source": "sina",
       "ext_session": "post"
     },
