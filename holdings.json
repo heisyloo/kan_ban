@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-11T14:32:05.379Z",
-  "updated_at_beijing": "2026-12-11 22:32",
+  "updated_at": "2026-12-16T14:44:14.623Z",
+  "updated_at_beijing": "2026-12-16 22:44",
   "cash": 2500,
   "cash_ideal": 10,
   "holdings": [
     {
       "sym": "RKLB",
       "name": "Rocket Lab",
-      "shares": 405,
+      "shares": 425,
       "cost": 30,
       "ideal": 8
     },
