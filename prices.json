@@ -1,44 +1,44 @@
 {
-  "updated_at": "2026-12-17T01:57:47Z",
-  "updated_at_beijing": "2026-12-17 09:57",
+  "updated_at": "2026-12-17T18:17:18Z",
+  "updated_at_beijing": "2026-12-18 02:17",
   "source": "mixed",
   "prices": {
     "RKLB": {
-      "price": 53.79,
-      "prev_close": 57.02,
-      "change_pct": -5.66,
-      "source": "yahoo",
-      "ext_session": null,
-      "ext_change_pct": null
-    },
-    "TSLA": {
-      "price": 363.56,
-      "prev_close": 366.18,
-      "change_pct": -0.72,
+      "price": 55.12,
+      "prev_close": 53.79,
+      "change_pct": 2.46,
       "source": "sina",
       "ext_session": null,
       "ext_change_pct": null
     },
+    "TSLA": {
+      "price": 376.65,
+      "prev_close": 363.56,
+      "change_pct": 3.6,
+      "source": "yahoo",
+      "ext_session": null,
+      "ext_change_pct": null
+    },
     "GEV": {
-      "price": 767.07,
-      "prev_close": 706.16,
-      "change_pct": 8.63,
+      "price": 799.02,
+      "prev_close": 767.07,
+      "change_pct": 4.17,
       "source": "sina",
       "ext_session": null,
       "ext_change_pct": null
     },
     "GOOGL": {
-      "price": 266.0,
-      "prev_close": 262.57,
-      "change_pct": 1.31,
+      "price": 278.36,
+      "prev_close": 266.0,
+      "change_pct": 4.65,
       "source": "sina",
       "ext_session": null,
       "ext_change_pct": null
     },
     "SPCX": {
-      "price": 147.21,
-      "prev_close": 149.25,
-      "change_pct": -2.04,
+      "price": 150.2,
+      "prev_close": 147.21,
+      "change_pct": 2.99,
       "source": "tencent",
       "ext_session": null,
       "ext_change_pct": null
@@ -52,73 +52,73 @@
       "ext_change_pct": null
     },
     "NVDA": {
-      "price": 123.28,
-      "prev_close": 119.22,
-      "change_pct": 4.06,
-      "source": "tencent",
+      "price": 137.43,
+      "prev_close": 123.28,
+      "change_pct": 11.48,
+      "source": "sina",
       "ext_session": null,
       "ext_change_pct": null
     },
     "MU": {
-      "price": 801.79,
-      "prev_close": 743.26,
-      "change_pct": 7.87,
+      "price": 837.34,
+      "prev_close": 801.79,
+      "change_pct": 4.43,
       "source": "sina",
       "ext_session": null,
       "ext_change_pct": null
     },
     "AMD": {
-      "price": 454.45,
-      "prev_close": 415.79,
-      "change_pct": 9.3,
+      "price": 499.86,
+      "prev_close": 454.45,
+      "change_pct": 9.99,
       "source": "sina",
       "ext_session": null,
       "ext_change_pct": null
     },
     "LLY": {
-      "price": 1331.11,
-      "prev_close": 1347.48,
-      "change_pct": -1.21,
+      "price": 1325.29,
+      "prev_close": 1331.11,
+      "change_pct": -0.44,
       "source": "sina",
       "ext_session": null,
       "ext_change_pct": null
     },
     "TSM": {
-      "price": 333.4,
-      "prev_close": 317.41,
-      "change_pct": 5.04,
+      "price": 355.24,
+      "prev_close": 333.4,
+      "change_pct": 6.55,
       "source": "sina",
       "ext_session": null,
       "ext_change_pct": null
     },
     "IBKR": {
-      "price": 76.15,
-      "prev_close": 75.14,
-      "change_pct": 1.01,
-      "source": "tencent",
+      "price": 80.22,
+      "prev_close": 76.15,
+      "change_pct": 5.34,
+      "source": "sina",
       "ext_session": null,
       "ext_change_pct": null
     },
     "BE": {
-      "price": 192.02,
-      "prev_close": 178.16,
-      "change_pct": 7.78,
+      "price": 213.37,
+      "prev_close": 192.02,
+      "change_pct": 11.12,
       "source": "sina",
       "ext_session": null,
       "ext_change_pct": null
     },
     "HK700": {
-      "price": 339.2,
+      "price": 343.0,
       "prev_close": 342.4,
-      "change_pct": -0.935,
+      "change_pct": 0.175,
       "source": "sina",
       "ext_session": null,
       "ext_change_pct": null
     },
     "HK9992": {
-      "price": 133.8,
+      "price": 133.9,
       "prev_close": 135.0,
-      "change_pct": -0.889,
+      "change_pct": -0.815,
       "source": "sina",
       "ext_session": null,
       "ext_change_pct": null
